@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero Index: free tools for every field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Unbounded:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050913;--panel:rgba(7,16,38,.66);--ink:#fff;--mute:rgba(255,255,255,.64);--line:rgba(255,255,255,.2);--acc:#2d8cff;--accink:#fff;--tag:#fff;--taginkc:#06101f;--bgrad:linear-gradient(180deg,#04070f 0%,#050c1c 42%,#08245f 72%,#0f6fd0 90%,#27a9ee 100%);--hl:rgba(40,120,255,.55);--hl2:rgba(40,190,255,.45);--nz:.16;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 22px/1 "Geist",sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;background:var(--tag);color:var(--taginkc);padding:3px 8px;border-radius:6px 2px 6px 2px;transform:rotate(-4deg)}
+.tg{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:7px 14px;font:500 14px "Geist";cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:clamp(24px,6vw,64px) 0 28px}
+h1{font:800 clamp(40px,7.4vw,96px)/.95 "Geist",sans-serif;letter-spacing:-.045em;margin:0;max-width:11ch}
+.hero p{max-width:46ch;color:var(--mute);font-size:18px;margin:20px 0 0}
+.price{position:relative;background:var(--tag);color:var(--taginkc);width:clamp(150px,22vw,280px);aspect-ratio:1/1.12;border-radius:18px 18px 18px 60px;display:grid;place-content:center;text-align:center;transform:rotate(7deg);box-shadow:8px 8px 0 var(--acc)}
+.price::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.price b{font:800 clamp(64px,10vw,130px)/1 "Geist",sans-serif;letter-spacing:-.06em}
+.price span{font-weight:700;font-size:15px;margin-top:2px}
+.search{position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 75%,transparent)}
+.sbox{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:6px 8px 6px 18px}
+.sbox input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 19px "Geist";padding:12px 0;outline:0}
+.sbox:focus-within{box-shadow:5px 5px 0 var(--acc)}
+.kbd{border:1.5px solid var(--line);border-radius:7px;padding:2px 9px;color:var(--mute);font-size:14px}
+.types{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:7px 15px;font:500 14px "Geist";cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:36px;padding:22px 0 60px}
+.nav{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;color:var(--mute);font:500 16px "Geist";padding:9px 12px;border-radius:10px;cursor:pointer}
+.nav button:hover{background:var(--panel);color:var(--ink)}
+.nav button[aria-pressed="true"]{background:var(--acc);color:var(--accink);font-weight:700}
+.nav small{opacity:.7;font-size:13px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.meta h2{font:800 28px/1.1 "Geist",sans-serif;letter-spacing:-.03em;margin:0}
+.meta span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:48px 1fr;gap:14px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--ink);transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--acc)}
+.tile{width:48px;height:48px;border-radius:12px 4px 12px 4px;display:grid;place-content:center;color:#fff;font:800 24px "Geist",sans-serif}
+.card h3{font:800 18px/1.2 "Geist",sans-serif;letter-spacing:-.02em;margin:1px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.card em{font-style:normal;font-size:12px;font-weight:700;background:var(--tag);color:var(--taginkc);padding:2px 8px;border-radius:99px}
+.card em.o{background:var(--ink);color:var(--bg)}
+.card .c{display:block;margin-top:8px;font-size:12.5px;color:var(--mute);opacity:.85}
+.empty{padding:50px 20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
+footer{border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px;max-width:70ch}
+@media(max-width:820px){
+.hero{grid-template-columns:1fr}.price{order:-1;justify-self:start;width:130px}
+.layout{grid-template-columns:1fr;gap:14px}
+.nav{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+.nav button{border:1.5px solid var(--line);white-space:nowrap;border-radius:99px;padding:7px 14px;font-size:14px}
+.nav small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{overflow-x:hidden}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;z-index:-1;width:52vmin;height:52vmin;left:34%;top:-12%;background:radial-gradient(circle,var(--acc),transparent 68%);opacity:.2;border-radius:50%;animation:drift 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{to{transform:translate(8vmin,5vmin) scale(1.2)}}
+.price{animation:blob 7s ease-in-out infinite}
+@keyframes blob{0%,100%{border-radius:18px 18px 18px 60px;transform:rotate(7deg) scale(1)}25%{border-radius:44px 20px 52px 24px;transform:rotate(3deg) scale(1.05,.96)}50%{border-radius:24px 48px 20px 58px;transform:rotate(10deg) scale(.97,1.05)}75%{border-radius:52px 24px 38px 18px;transform:rotate(5deg) scale(1.03)}}
+.price b{display:inline-block;animation:squish 3.4s ease-in-out infinite}
+@keyframes squish{0%,100%{transform:scale(1)}30%{transform:scale(1.07,.92)}60%{transform:scale(.95,1.07)}}
+.logo i{transition:transform .6s cubic-bezier(.34,2.4,.5,1)}.logo:hover i{transform:rotate(6deg) scale(1.12,.9)}
+.chip,.nav button,.tg{transition:transform .55s cubic-bezier(.34,2.4,.5,1),background .2s,color .2s}
+.chip:hover,.nav button:hover,.tg:hover{transform:scale(1.06,.96)}
+.chip:active,.nav button:active,.tg:active{transform:scale(.9,.84);transition-duration:.1s}
+.sbox{transition:transform .65s cubic-bezier(.34,2.2,.5,1),box-shadow .3s}
+.sbox:focus-within{transform:scale(1.012,1.03) rotate(-.25deg)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:block;transform:translate(var(--tx,0px),var(--ty,0px)) skew(var(--sx,0deg),var(--sy,0deg)) scale(var(--s,1));transition:transform .8s cubic-bezier(.34,2.1,.5,1),border-color .15s,box-shadow .3s}
+.card:hover{--s:1.03;transform:translate(var(--tx,0px),var(--ty,0px)) skew(var(--sx,0deg),var(--sy,0deg)) scale(var(--s,1));box-shadow:6px 6px 0 var(--acc)}
+.card:active{--s:.95;transition-duration:.1s}
+.grid.w .card:nth-child(-n+24){animation:wob .95s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes wob{0%{transform:translateY(18px) scale(.86,1.12);opacity:0}35%{transform:translateY(-4px) scale(1.07,.93);opacity:1}60%{transform:scale(.97,1.04)}80%{transform:scale(1.015,.99)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 88% -6%,var(--glow),transparent 46%)}
+.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:hsl(var(--h) 90% var(--kl))}
+.card{border-left:6px solid hsl(var(--h) 85% var(--kl))}
+.card:hover{border-left-color:hsl(var(--h) 85% var(--kl))}
+h1{max-width:12ch}
+.price{margin-right:130px;box-shadow:8px 8px 0 var(--mute)}
+@media(max-width:820px){.price{margin-right:0}}
+
+.nav{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:6px}
+@media(max-width:820px){.nav{max-height:none}}
+.card{position:relative;padding-right:52px}
+.hb{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--acc);font-size:16px;line-height:1;cursor:pointer;transition:transform .5s cubic-bezier(.34,2.4,.5,1),background .2s}
+.hb:hover{transform:scale(1.2)}.hb:active{transform:scale(.8)}
+.hb[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#more{display:block;margin:22px auto 0;padding:11px 22px;font-size:15px}
+[hidden]{display:none!important}
+#top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(20px) scale(.8);transition:opacity .2s,transform .6s cubic-bezier(.34,2.2,.5,1)}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+#top:active{transform:scale(.88)}
+
+
+
+html{scroll-behavior:smooth}
+body{font-family:"Geist",system-ui,sans-serif}
+body::before,.hero::before{display:none}
+#bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bgrad);overflow:hidden}
+#bg::before{content:"";position:absolute;inset:-20%;background:radial-gradient(45% 35% at 82% 76%,var(--hl),transparent 70%),radial-gradient(40% 30% at 15% 96%,var(--hl2),transparent 70%);animation:drift2 18s ease-in-out infinite alternate}
+@keyframes drift2{to{transform:translate3d(-6%,-4%,0) scale(1.12)}}
+#streaks{position:absolute;left:-15%;bottom:0;width:130%;height:55%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%);mask-image:linear-gradient(to bottom,transparent,#000 40%);animation:streak 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes streak{to{transform:translateX(7%)}}
+#noise{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:var(--nz);animation:grain 1s steps(1) infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}12%{transform:translate(-5%,-8%)}25%{transform:translate(-12%,4%)}37%{transform:translate(6%,-14%)}50%{transform:translate(-8%,12%)}62%{transform:translate(12%,2%)}75%{transform:translate(-3%,8%)}88%{transform:translate(8%,-6%)}}
+#spot{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(70,150,255,.2),transparent 65%);opacity:0;transition:opacity .8s;will-change:transform}
+.strip{display:flex;justify-content:space-between;gap:16px;font:300 clamp(14px,1.3vw,17px)/1.3 "Geist",sans-serif;padding:16px 0 12px;border-bottom:1px solid var(--line);animation:fade 1s .05s backwards}
+.strip span:last-child{text-align:right}
+.top{padding:12px 0;animation:fade 1s .15s backwards}
+.logo{font:600 22px/1 "Geist",sans-serif;letter-spacing:-.04em}
+.logo i{font:inherit;font-weight:400;background:none;color:inherit;padding:0;transform:none;border-radius:0;margin-left:2px;opacity:.7}
+.logo:hover i{transform:none}
+h1{font:500 clamp(40px,7.4vw,96px)/.98 "Geist",sans-serif;letter-spacing:-.045em;max-width:11ch;transition:translate .8s cubic-bezier(.2,.8,.2,1);translate:calc(var(--px,0)*10px) calc(var(--py,0)*6px)}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:block;transform:translateY(108%);opacity:0;filter:blur(10px);animation:up 1.2s cubic-bezier(.2,.85,.2,1) forwards}
+.ln:nth-child(1)>span{animation-delay:.15s}.ln:nth-child(2)>span{animation-delay:.28s}.ln:nth-child(3)>span{animation-delay:.41s}
+@keyframes up{to{transform:none;opacity:1;filter:blur(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@keyframes drop{from{translate:0 -140px;opacity:0}}
+.hero p{font:300 clamp(16px,1.4vw,19px)/1.5 "Geist",sans-serif;color:var(--mute);max-width:46ch;animation:rise 1s .55s cubic-bezier(.2,.8,.2,1) backwards}
+.price{border:0;color:var(--taginkc);background:var(--tag);width:clamp(150px,22vw,280px);aspect-ratio:1/1.12;border-radius:18px 18px 18px 60px;margin-right:130px;box-shadow:8px 8px 0 var(--acc);transform:rotate(7deg);animation:drop 1.3s .35s cubic-bezier(.3,1.5,.5,1) backwards,blob 7s ease-in-out infinite;transition:translate .8s cubic-bezier(.2,.8,.2,1);translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-10px)}
+.price::before{display:block}
+.price b{font:700 clamp(64px,10vw,130px)/1 "Geist",sans-serif;letter-spacing:-.06em}
+@media(max-width:820px){.price{margin-right:0;width:130px}}
+.search{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .9s .7s cubic-bezier(.2,.8,.2,1) backwards}
+.sbox{border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:4px 8px 4px 22px;transition:transform .65s cubic-bezier(.34,2.2,.5,1),box-shadow .4s,border-color .4s}
+.sbox:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 44px -8px var(--acc)}
+.sbox input{font-weight:400}
+.kbd{border:1px solid var(--line);color:var(--mute);border-radius:999px}
+.chip{border:1px solid var(--line);color:var(--ink);border-radius:999px;font-weight:500;font-size:13px;transition:transform .55s cubic-bezier(.34,2.4,.5,1),translate .5s cubic-bezier(.2,.9,.3,1),background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav button{border-radius:999px;font-weight:500;color:var(--mute);animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .55s cubic-bezier(.34,2.4,.5,1),background .3s,color .3s}
+.nav button:hover{color:var(--ink);background:var(--panel)}
+.nav button[aria-pressed="true"]{background:var(--acc);color:var(--accink)}
+.meta h2{font:500 clamp(28px,3vw,40px)/1.05 "Geist",sans-serif;letter-spacing:-.04em}
+.meta span{color:var(--mute);font:300 13px "Geist",sans-serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:18px 52px 16px 18px;transition:transform .8s cubic-bezier(.34,2.1,.5,1),border-color .35s,box-shadow .5s}
+.card:hover{background:var(--panel);border-color:var(--acc);box-shadow:0 20px 60px -20px var(--acc)}
+.card h3{font:600 18px/1.2 "Geist",sans-serif;letter-spacing:-.025em}
+.card p{font:300 13.5px/1.5 "Geist",sans-serif;color:var(--mute)}
+.card em,.card em.o{background:none;color:var(--ink);box-shadow:none;border-radius:0;padding:0;font:500 10px/1 "Geist",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;opacity:.85}
+.card em::before{content:"";width:6px;height:6px;border-radius:50%;background:#35d0ff;box-shadow:0 0 10px #35d0ff}
+.card em.o::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.card .c{display:inline-block;margin-top:11px;font:300 11px "Geist",sans-serif;color:var(--mute);letter-spacing:.03em}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.card:hover::after{transform:translateX(130%)}
+.card::before{content:"";position:absolute;right:16px;bottom:14px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);opacity:.5;transition:transform .5s cubic-bezier(.34,2.4,.5,1),opacity .3s}
+.card:hover::before{transform:translate(4px,4px);opacity:1}
+.card.rv{opacity:0;translate:0 30px;transition:transform .8s cubic-bezier(.34,2.1,.5,1),opacity .9s ease,translate 1s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .5s}
+.card.rv.in{opacity:1;translate:0 0}
+.hb{border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink)}
+.hb[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.empty{border:1px dashed var(--line);color:var(--mute)}
+#top{background:var(--panel);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);font:300 12px/1.7 "Geist",sans-serif;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ln>span{transform:none;opacity:1;filter:none}}
+
+:root{--g:clamp(18px,2vw,28px);--sec:clamp(32px,5vw,56px)}
+#bg{background:#04070f}
+#bg::before{display:none}
+#streaks{left:-6%;top:0;bottom:auto;width:112%;height:100%;-webkit-mask-image:none;mask-image:none}
+@keyframes streak{to{transform:translateX(4%)}}
+#noise{opacity:.13}
+.strip,.top,.hero p,.search,.nav button{animation:none}
+h1{translate:none}
+.hero{padding:var(--sec) 0;align-items:center}
+.price{margin:0;justify-self:end;background:#0e1218;color:#fff;box-shadow:8px 8px 0 #2d8cff;animation:blob 7s ease-in-out infinite}
+@media(max-width:820px){.price{justify-self:start;width:130px}}
+.search{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin-bottom:var(--g)}
+.sbox{background:rgba(5,13,32,.82);border-color:rgba(255,255,255,.3)}
+.types{margin-top:12px;gap:10px}
+.chip{border-color:rgba(255,255,255,.3);background:rgba(5,13,32,.55)}
+.chip[aria-pressed="true"]{background:#fff;color:#04070f;border-color:#fff}
+.layout{gap:calc(var(--g)*1.6);padding:var(--g) 0 var(--sec)}
+.nav{top:24px;max-height:calc(100vh - 48px)}
+.nav button{color:rgba(255,255,255,.74)}
+.nav button[aria-pressed="true"]{color:#fff}
+.meta{margin-bottom:var(--g)}
+.grid{gap:var(--g);grid-auto-rows:1fr}
+.card{display:flex;flex-direction:column;min-height:150px;padding:20px;background:rgba(4,12,30,.9);border:1px solid rgba(255,255,255,.26);box-shadow:0 10px 30px -14px rgba(0,0,0,.7)}
+.card:hover{background:rgba(8,22,54,.96);border-color:#4aa3ff;box-shadow:0 20px 60px -18px rgba(45,140,255,.7)}
+.card>div{display:flex;flex-direction:column;flex:1}
+.card h3{padding-right:34px;color:#fff}
+.card p{font-weight:400;color:rgba(255,255,255,.82)}
+.card em,.card em.o{opacity:1}
+.card .c{margin-top:auto;padding:14px 24px 0 0;color:rgba(255,255,255,.6)}
+.hb{top:16px;right:16px;border-color:rgba(255,255,255,.35)}
+#more{margin-top:var(--g)}
+
+body{background:#050a16}
+#bg{position:absolute;top:0;left:0;right:0;bottom:auto;height:min(760px,92vh);background:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.94) 0%,rgba(5,10,22,.6) 40%,transparent 72%)}
+#noise{opacity:.07}
+#spot{background:radial-gradient(circle,rgba(70,150,255,.12),transparent 65%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:600 21px/1 "Geist",sans-serif;letter-spacing:-.04em}
+.logo i{font-style:normal;font-weight:300;color:rgba(255,255,255,.62);margin:0 0 0 5px;opacity:1}
+.logo .mk{filter:drop-shadow(0 0 10px rgba(45,107,255,.6));transition:transform .8s cubic-bezier(.34,2.2,.5,1)}
+.logo:hover .mk{transform:rotate(-14deg) scale(1.1)}
+.tl{font:400 11px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+h1{font:500 clamp(40px,7.4vw,96px)/.98 "Geist",sans-serif;letter-spacing:-.055em}
+.hero p{font:300 clamp(16px,1.4vw,19px)/1.55 "Geist",sans-serif;color:rgba(255,255,255,.78)}
+.sbox input{font:400 17px "Geist",sans-serif}
+.kbd,.nav small,#num,.card em,.card em.o,.card .c{font-family:"Geist Mono",monospace}
+.card em,.card em.o{font-size:10px;font-weight:500;letter-spacing:.1em}
+.card .c{font-size:11px;font-weight:400;letter-spacing:.02em}
+.card h3{font:600 18px/1.2 "Geist",sans-serif;letter-spacing:-.03em}
+.card p{font:400 14px/1.5 "Geist",sans-serif}
+.meta h2{font:500 clamp(28px,3vw,40px)/1.05 "Geist",sans-serif;letter-spacing:-.045em}
+.meta span{font-size:12px;color:rgba(255,255,255,.62)}
+.nav button{font:500 15px "Geist",sans-serif}
+footer{display:flex;justify-content:space-between;gap:24px;max-width:none;padding:var(--g) 0 calc(var(--g)*1.4);border-top:1px solid rgba(255,255,255,.14);font:400 12px/1.6 "Geist Mono",monospace;color:rgba(255,255,255,.6)}
+@media(max-width:640px){footer{flex-direction:column;gap:8px}.tl{display:none}}
+
+body{background:#050a16}
+#bg{position:fixed;inset:0;height:auto;background:#050a16;-webkit-mask-image:none;mask-image:none}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(5,10,22,.8) 0%,rgba(5,10,22,.35) 45%,transparent 75%)}
+#streaks{left:0;top:0;width:100%;height:100%;animation:none;will-change:auto}
+.logo{gap:0}
+.logo .wm{font:600 20px/1 "Unbounded","Geist",sans-serif;letter-spacing:-.03em;background:linear-gradient(90deg,#fff 0%,#b9d6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:letter-spacing .6s cubic-bezier(.34,2,.5,1)}
+.logo:hover .wm{letter-spacing:.01em}
+.logo .wm i{font-style:normal;font-weight:300;margin-left:.22em;-webkit-text-fill-color:rgba(255,255,255,.72);color:rgba(255,255,255,.72)}
+
+.hb{display:none}
+.card h3{padding-right:0}
+.search{margin-bottom:calc(var(--g)*1.4)}
+
+.hero{padding:var(--sec) 0 calc(var(--g)*1.4)}
+.search{margin-bottom:0}
+.layout{padding:calc(var(--g)*1.4) 0 var(--sec)}
+#bg::after{background:linear-gradient(115deg,rgba(5,10,22,.55) 0%,rgba(5,10,22,.18) 45%,transparent 70%)}
+
+.nav{overflow-x:hidden;padding:6px 10px 6px 6px}
+.nav::before{content:"";position:absolute;left:0;top:0;width:var(--iw,0);height:var(--ih,0);transform:translate(var(--ix,0),var(--iy,0));background:var(--acc);border-radius:999px;transition:transform .6s cubic-bezier(.34,1.45,.5,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s;pointer-events:none;z-index:0;box-shadow:0 8px 28px -8px var(--acc)}
+.nav button{position:relative;z-index:1;background:transparent}
+.nav button:hover{transform:none;background:rgba(255,255,255,.07);box-shadow:none}
+.nav button:active{transform:scale(.97)}
+.nav button[aria-pressed="true"]{background:transparent;color:#fff;border-color:transparent}
+@media(max-width:820px){.nav{position:relative;padding:6px 2px}.nav button:hover{background:transparent}}
+.sbox:focus-within{transform:none}
+#streaks{top:-4%;height:114%}
+#noise{opacity:.09}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,#35d0ff,#2d8cff);transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
+@media(max-width:640px){.card{min-height:0;padding:16px 18px}.grid{grid-auto-rows:auto;gap:12px}}
+@media(hover:none){.card:hover{--s:1;background:rgba(4,12,30,.9);border-color:rgba(255,255,255,.26);box-shadow:0 10px 30px -14px rgba(0,0,0,.7)}.card:hover::after{transform:translateX(-130%)}.card:hover::before{transform:none;opacity:.5}.chip:hover{border-color:rgba(255,255,255,.3)}}
+@media(prefers-reduced-motion:reduce){.nav::before{transition:none}#prog{display:none}}
+@media(max-width:820px){.layout{gap:12px;padding-top:var(--g)}.meta{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<div id="prog"></div><div id="bg"><canvas id="streaks"></canvas></div><div id="noise"></div><div id="spot"></div>
+<button id="top" type="button" aria-label="Back to top">↑</button>
+<div class="wrap">
+    <div class="top"><a class="logo" href="#" aria-label="Zero Index home"><span class="wm">Zero<i>Index</i></span></a><span class="tl">Free tools for every field</span></div>
+  <section class="hero">
+    <div>
+      <h1>Good tools that cost nothing.</h1>
+      <p>No big brands with paywalls waiting behind the free plan. Just lesser-known tools, open-source software and public resources that cost nothing to use, across every field.</p>
+    </div>
+    
+  
+  <div class="price" aria-hidden="true"><b>$0</b></div>
+  </section>
+  <div class="search">
+    <label class="sbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search video editor, database, flashcards…" autocomplete="off" aria-label="Search the index"><span class="kbd" aria-hidden="true">/</span></label>
+      </div>
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="Categories"></nav>
+    <main>
+      <div class="meta"><h2 id="ttl">Everything</h2></div>
+      <div class="grid" id="grid"></div>
+      <button class="chip" id="more" type="button" hidden></button>
+    </main>
+  </div>
+  <footer><span>Limits and availability change, so check each site.</span><span>Zero Index · 2026</span></footer>
+</div>
+<script>
+var D=[],cc;`# Design & 3D
+Penpot|penpot.app|O|Open-source design and prototyping with no seat limits
+MyPaint|mypaint.app|O|Fast, distraction-free digital painting
+Pencil2D|pencil2d.org|O|Simple hand-drawn 2D animation
+Synfig Studio|synfig.org|O|Vector animation with bones and tweening
+OpenToonz|opentoonz.github.io|O|Production-grade 2D animation software
+Glaxnimate|glaxnimate.org|O|Vector animation for Lottie and SVG
+Scribus|scribus.net|O|Desktop publishing for print-ready layouts
+FreeCAD|freecad.org|O|Parametric 3D CAD for design and engineering
+OpenSCAD|openscad.org|O|Model 3D objects with code
+LibreCAD|librecad.org|O|2D CAD drafting
+Wings 3D|wings3d.com|O|Subdivision 3D modeler
+Mermaid Live|mermaid.live|O|Turn text into flowcharts and diagrams
+Tiled|mapeditor.org|O|Flexible tile map editor for games
+RawTherapee|rawtherapee.com|O|Develop RAW photos with full control
+digiKam|digikam.org|O|Organise and edit big photo libraries
+# Video & Audio
+Shotcut|shotcut.org|O|Cross-platform video editor
+Olive|olivevideoeditor.org|O|Node-based non-linear video editor
+Natron|natrongithub.github.io|O|Node-based compositing and visual effects
+Avidemux|avidemux.sourceforge.net|O|Quick cutting, filtering and encoding
+MKVToolNix|mkvtoolnix.download|O|Create and edit MKV files
+FFmpeg|ffmpeg.org|O|Convert and process almost any media
+Ardour|ardour.org|O|Professional digital audio workstation
+Tenacity|tenacityaudio.org|O|Privacy-minded audio editor
+Hydrogen|hydrogen-music.org|O|Advanced drum machine
+Mixxx|mixxx.org|O|DJ software for mixing and live sets
+ShareX|getsharex.com|O|Screen capture and recording for Windows
+# Writing & Notes
+Logseq|logseq.com|O|Outliner for private, linked notes
+Zettlr|zettlr.com|O|Markdown editor for academics and writers
+Joplin|joplinapp.org|O|Encrypted markdown notes with sync
+Etherpad|etherpad.org|O|Real-time collaborative text editing
+CryptPad|cryptpad.org|O|End-to-end encrypted shared documents
+Calibre|calibre-ebook.com|O|Manage, convert and read e-books
+Sigil|sigil-ebook.com|O|EPUB e-book editor
+novelWriter|novelwriter.io|O|Plain-text editor for long fiction
+Manuskript|theologeek.ch/manuskript|O|Plan and write novels
+Pandoc|pandoc.org|O|Convert documents between dozens of formats
+Okular|okular.kde.org|O|Universal document viewer
+# Learning
+OpenStax|openstax.org|F|Peer-reviewed college textbooks, free to read
+LibreTexts|libretexts.org|F|Open textbooks across sciences and humanities
+PhET Simulations|phet.colorado.edu|F|Interactive physics, chemistry and maths sims
+Saylor Academy|saylor.org|F|Self-paced college-level courses
+Open Yale Courses|oyc.yale.edu|F|Yale lectures with video and transcripts
+CS50|cs50.harvard.edu|F|Harvard’s intro to computer science
+Exercism|exercism.org|F|Coding practice with volunteer mentors
+The Odin Project|theodinproject.com|F|Open curriculum for web development
+fast.ai|course.fast.ai|F|Practical deep learning course
+Paul’s Online Math Notes|tutorial.math.lamar.edu|F|Calculus and algebra with worked examples
+Project Euler|projecteuler.net|F|Maths and programming puzzles
+OER Commons|oercommons.org|F|Library of open educational resources
+Open Textbook Library|open.umn.edu/opentextbooks|F|Free textbooks from the University of Minnesota
+Standard Ebooks|standardebooks.org|F|Carefully formatted public-domain e-books
+Kiwix|kiwix.org|O|Read Wikipedia and other sites offline
+# Science & Data
+OpenAlex|openalex.org|F|Open index of papers, authors and journals
+Unpaywall|unpaywall.org|F|Find legal free versions of research papers
+Zenodo|zenodo.org|F|Open repository for research data and papers
+arXiv|arxiv.org|F|Free preprints in physics, maths and computing
+GBIF|gbif.org|F|Open biodiversity data from around the world
+Our World in Data|ourworldindata.org|F|Charts and research on global problems
+Celestia|celestia.space|O|Real-time 3D space simulator
+KStars|kstars.kde.org|O|Desktop planetarium and astronomy toolkit
+SageMath|sagemath.org|O|Open alternative to Mathematica and Matlab
+GNU Octave|octave.org|O|Numerical computing, Matlab-compatible
+Scilab|scilab.org|O|Numerical computation for engineers
+Maxima|maxima.sourceforge.io|O|Computer algebra system
+JASP|jaspstats.org|O|Friendly statistics with clear output
+Orange|orangedatamining.com|O|Visual data mining and machine learning
+Gephi|gephi.org|O|Explore and visualise networks
+OpenRefine|openrefine.org|O|Clean and reshape messy data
+Datasette|datasette.io|O|Publish and explore data as an API
+# Money & Business
+Actual Budget|actualbudget.org|O|Local-first personal budgeting
+Firefly III|firefly-iii.org|O|Self-hosted personal finance manager
+GnuCash|gnucash.org|O|Double-entry accounting for people and small firms
+hledger|hledger.org|O|Plain-text accounting
+Beancount|beancount.github.io|O|Double-entry accounting from text files
+Frappe Books|frappebooks.com|O|Desktop accounting and invoicing
+Dolibarr|dolibarr.org|O|ERP and CRM for small organisations
+Kimai|kimai.org|O|Time tracking for freelancers and teams
+Pendulums|pendulums.io|F|Simple time tracker with stats
+# Privacy & Security
+KeePassXC|keepassxc.org|O|Offline password manager
+Aegis Authenticator|getaegis.app|O|Open-source 2FA app for Android
+2FAS|2fas.com|F|Free two-factor authenticator
+Tails|tails.net|O|Portable OS that leaves no trace
+Briar|briarproject.org|O|Peer-to-peer messaging that works offline
+SimpleX Chat|simplex.chat|O|Messenger with no user identifiers
+Jami|jami.net|O|Private calls and chat, no central server
+Session|getsession.org|O|Encrypted messenger, no phone number needed
+Qubes OS|qubes-os.org|O|Security-focused OS built on isolation
+Cryptomator|cryptomator.org|O|Encrypt files before they reach the cloud
+CyberChef|gchq.github.io/CyberChef|O|Encode, decode and analyse data in the browser
+# Health & Home
+Open Food Facts|world.openfoodfacts.org|O|Scan barcodes to check food ingredients
+wger|wger.de|O|Workout and nutrition tracker
+Mealie|mealie.io|O|Recipe manager and meal planner
+Tandoor Recipes|tandoor.dev|O|Recipes, meal plans and shopping lists
+Loop Habit Tracker|loophabits.org|O|Build habits with simple charts (Android)
+Gadgetbridge|gadgetbridge.org|O|Use fitness bands without the maker’s cloud
+OpenTracks|opentracksapp.com|O|Record outdoor workouts privately (Android)
+MedlinePlus|medlineplus.gov|F|Trusted health information from the US National Library of Medicine
+# Everyday Tools
+LocalSend|localsend.org|O|Share files with nearby devices, no internet needed
+PairDrop|pairdrop.net|O|Send files between devices in the browser
+KDE Connect|kdeconnect.kde.org|O|Link your phone and computer
+Syncthing|syncthing.net|O|Sync files directly between your devices
+Ventoy|ventoy.net|O|Boot many ISO files from one USB drive
+Rufus|rufus.ie|O|Create bootable USB drives
+Notepad++|notepad-plus-plus.org|O|Fast text and code editor for Windows
+Flameshot|flameshot.org|O|Screenshots with built-in annotation
+PeaZip|peazip.github.io|O|Archive manager for many formats
+Everything|voidtools.com|F|Instant file search for Windows
+Mumble|mumble.info|O|Low-latency voice chat
+Screen Sharing|screensharing.net|F|Share your screen with no download or sign-up
+Wormhol|wormhol.org|F|Send large files to as many people as you like
+TransferNow|transfernow.net|F|Send large files without a subscription
+Talky|talky.io|F|Group video chat with no sign-up
+MeetBackdrops|meetbackdrops.com|F|Virtual backgrounds for video calls
+# Stock, Fonts & Icons
+Openverse|openverse.org|F|Search openly licensed images and audio
+Wikimedia Commons|commons.wikimedia.org|F|Millions of freely usable media files
+Library of Congress|loc.gov/free-to-use|F|Free-to-use historic images and sets
+The Met Open Access|metmuseum.org/about-the-met/policies-and-documents/open-access|F|Public-domain art images
+Smithsonian Open Access|si.edu/openaccess|F|Millions of images and records, CC0
+Rijksstudio|rijksmuseum.nl/en/rijksstudio|F|Download high-resolution masterpieces
+Europeana|europeana.eu|F|Cultural heritage from European institutions
+NASA Image Library|images.nasa.gov|F|Space photos, video and audio
+Kaboompics|kaboompics.com|F|Stock photos with colour palettes
+Openclipart|openclipart.org|F|Public-domain clip art
+SVG Repo|svgrepo.com|F|SVG vectors and icons (check each licence)
+Game-icons.net|game-icons.net|F|Icons for games and apps
+Lucide|lucide.dev|O|Clean open-source icon set
+Tabler Icons|tabler.io/icons|O|Large set of free SVG icons
+Fontsource|fontsource.org|O|Self-host open-source fonts
+Font Library|fontlibrary.org|F|Fonts with open licences
+The League of Moveable Type|theleagueofmoveabletype.com|F|Open-source typefaces
+Velvetyne|velvetyne.fr|F|Libre type foundry
+Collletttivo|collletttivo.it|F|Italian open-source type collective
+Open Foundry|open-foundry.com|F|Curated open-licence fonts
+Freesound|freesound.org|F|Community sound effects and samples
+# Music & Games
+Free Music Archive|freemusicarchive.org|F|Music for listening and reuse (licences vary)
+Incompetech|incompetech.com|F|Royalty-free music by Kevin MacLeod
+ccMixter|ccmixter.org|F|Creative Commons remixes and samples
+IMSLP|imslp.org|F|Public-domain sheet music library
+OpenGameArt|opengameart.org|F|Art and sound for games
+Kenney|kenney.nl|F|CC0 game assets
+LÖVE|love2d.org|O|Framework for 2D games in Lua
+Ren’Py|renpy.org|O|Make visual novels
+Twine|twinery.org|O|Tell interactive, nonlinear stories
+# Developer
+Codeberg|codeberg.org|O|Non-profit Git hosting with CI and Pages
+Framagit|framagit.org|F|Git forge run by Framasoft
+Heptapod|foss.heptapod.net|O|GitLab fork with Mercurial support
+Pijul|pijul.com|O|Version control built on patch theory
+Hoppscotch|hoppscotch.io|O|Open-source API request builder
+Namae|namae.dev|F|Check if a project name is free across platforms
+tickgit|tickgit.com|F|Surface TODO comments in your repos
+Shields.io|shields.io|F|Badges for open-source projects
+DiffText|difftext.com|F|Compare two blocks of text or code
+Compare JSON|comparejson.com|F|Spot differences between JSON documents
+JSON to Table|jsontotable.org|F|View JSON as an editable table
+CORS-Tester|cors-error.dev/cors-tester|F|Check whether an API allows your origin
+Sample Files|mzeeshan.me/tools/sample-files|F|Test files in many video, audio and document formats
+Free PO Editor|pofile.net/free-po-editor|F|Translate gettext PO files in the browser
+Pastefy|pastefy.app|F|Pastebin with optional client-side encryption
+paste.sh|paste.sh|F|Encrypted paste site built on JavaScript
+Fibo|fibo.dev|F|Realtime scrum poker for agile teams
+TeamSort|teamsort.world|F|Rank a shared list together, no signup
+gokanban|gokanban.io|F|Kanban board with no registration
+StatusPile|statuspile.com|F|One place for your providers’ status pages
+OnlineInterview.io|onlineinterview.io|F|Interview rooms with video and code editor
+UseWebhook|usewebhook.com|F|Capture and inspect webhooks in your browser
+OpenWebhook|openwebhook.co|F|Temporary webhook URL with live inspector
+flaky|flakyapi.dev|F|Mock API that simulates delays and errors
+Mockerito|mockerito.com|F|Mock REST data across nine domains, no keys
+JSONing|jsoning.com/api|F|Build a fake REST API from a JSON object
+# Free APIs
+FreeIPAPI|freeipapi.com|F|Fast IP geolocation API
+DB-IP Lite|db-ip.com/api/free|F|IP geolocation API and free database
+JSON IP|getjsonip.com|F|Return a client’s public IP, unlimited requests
+ip-api|ip-api.com|F|IP geolocation, free for non-commercial use
+timezone.io|timezone.io/docs/worldtimeapi|F|Time zones and DST with no key
+Disease.sh|disease.sh|F|Open API for disease statistics
+Pixela|pixe.la|F|Habit and data heat maps, all via API
+NASdisks Drive Data|nasdisks.com/data|F|Drive specs and failure rates, CC BY 4.0
+UniRateAPI|unirateapi.com|F|Exchange rates for 590+ currencies
+# Web Checks
+Internet.nl|internet.nl|F|Test IPv6, DNSSEC, HTTPS, DMARC and more
+IntoDNS|intodns.ai|F|Check SPF, DKIM, DMARC and blacklists
+TestTLS|testtls.com|F|Test the TLS setup of any service
+Sucuri SiteCheck|sitecheck.sucuri.net|F|Website malware and security scan
+DJ Checkup|djcheckup.com|F|Security checkup for Django sites
+Mozilla Observatory|observatory.mozilla.org|F|Find and fix site security issues
+HasMySecretLeaked|gitguardian.com/hasmysecretleaked|F|Check if your secrets leaked on public GitHub
+CN Test|cntest.ontarionet.ca|F|Check if a site is blocked in China
+Core Web Vitals History|punits.dev/core-web-vitals-historical|F|Web vitals history for any site
+SSR Checker|www.crawlably.com/ssr-checker|F|Compare server-rendered and client-rendered pages
+Multi-Exit IP Checker|ip.alstra.ca|F|See how your IP appears from several regions
+360username|360username.com|F|Search a username across 90+ platforms
+# Self-Hosting
+Nextcloud|nextcloud.com|O|Files, calendar and contacts you host yourself
+Immich|immich.app|O|Self-hosted photo and video backup
+PhotoPrism|photoprism.app|O|Browse and organise your photo library
+Jellyfin|jellyfin.org|O|Your own media server for films and shows
+Navidrome|navidrome.org|O|Stream your personal music collection
+Kavita|kavitareader.com|O|Reader server for manga, comics and books
+Audiobookshelf|audiobookshelf.org|O|Audiobook and podcast server
+Paperless-ngx|docs.paperless-ngx.com|O|Scan, index and search paper documents
+Home Assistant|home-assistant.io|O|Local-first smart home control
+Pi-hole|pi-hole.net|O|Network-wide ad blocking
+AdGuard Home|adguard.com/adguard-home.html|O|Block ads and trackers on your network
+Uptime Kuma|uptime.kuma.pet|O|Self-hosted uptime monitoring
+Vaultwarden|github.com/dani-garcia/vaultwarden|O|Lightweight Bitwarden-compatible server
+Gitea|about.gitea.com|O|Lightweight self-hosted Git service
+Forgejo|forgejo.org|O|Community-run Git forge
+Memos|usememos.com|O|Quick-capture notes you host
+Linkding|github.com/sissbruecker/linkding|O|Minimal bookmark manager
+Wallabag|wallabag.org|O|Save articles to read later
+Miniflux|miniflux.app|O|Minimalist feed reader
+FreshRSS|freshrss.org|O|Self-hosted RSS aggregator
+BookStack|bookstackapp.com|O|Wiki-style documentation platform
+Wiki.js|js.wiki|O|Modern wiki software
+DokuWiki|dokuwiki.org|O|Wiki that needs no database
+MediaWiki|mediawiki.org|O|The software behind Wikipedia
+HedgeDoc|hedgedoc.org|O|Collaborative markdown editor
+Vikunja|vikunja.io|O|To-do and project app you host
+Wekan|wekan.fi|O|Open-source kanban boards
+OpenProject|openproject.org|O|Project management with Gantt charts
+Grocy|grocy.info|O|Pantry and household manager
+Radicale|radicale.org|O|Simple calendar and contacts server
+BigBlueButton|bigbluebutton.org|O|Virtual classroom and web conferencing
+Matrix|matrix.org|O|Open protocol for decentralised chat
+Mastodon|joinmastodon.org|O|Decentralised social network
+Pixelfed|pixelfed.org|O|Federated photo sharing
+PeerTube|joinpeertube.org|O|Federated video hosting
+Lemmy|join-lemmy.org|O|Federated link aggregator and forums
+Funkwhale|funkwhale.audio|O|Federated music sharing
+Rclone|rclone.org|O|Sync files with cloud storage
+Restic|restic.net|O|Fast encrypted backups
+BorgBackup|borgbackup.org|O|Deduplicating backups
+Kopia|kopia.io|O|Encrypted backups with a friendly UI
+# Web & Browsers
+LibreWolf|librewolf.net|O|Privacy-hardened Firefox
+uBlock Origin|ublockorigin.com|O|Efficient content blocker
+Privacy Badger|privacybadger.org|O|Learns and blocks invisible trackers
+Decentraleyes|decentraleyes.org|O|Serve common libraries locally, not from CDNs
+ClearURLs|docs.clearurls.xyz|O|Strip tracking junk from links
+SponsorBlock|sponsor.ajay.app|O|Skip sponsor segments in videos
+Dark Reader|darkreader.org|O|Dark mode for any website
+Violentmonkey|violentmonkey.github.io|O|Open-source userscript manager
+Greasy Fork|greasyfork.org|F|Library of userscripts
+SearXNG|docs.searxng.org|O|Privacy-respecting metasearch engine
+Marginalia Search|search.marginalia.nu|F|Search the small, independent web
+Mojeek|mojeek.com|F|Independent search engine with its own index
+Wiby|wiby.me|F|Surprise-me search for the quirky old web
+Wayback Machine|web.archive.org|F|Browse archived versions of websites
+Neocities|neocities.org|F|Free static site hosting in the old-web spirit
+tilde.town|tilde.town|F|Friendly shared Unix server community
+SDF Public Access|sdf.org|F|Public-access Unix system since 1987
+Thunderbird|thunderbird.net|O|Email, calendar and contacts client
+Delta Chat|delta.chat|O|Chat app that runs over email
+Pidgin|pidgin.im|O|One chat client for many networks
+Dino|dino.im|O|Modern XMPP chat client
+# Maps & Travel
+OpenStreetMap|openstreetmap.org|F|The collaborative map of the world
+Organic Maps|organicmaps.app|O|Offline maps for hiking and travel
+OpenTopoMap|opentopomap.org|F|Topographic maps from OSM data
+Waymarked Trails|waymarkedtrails.org|F|Hiking and cycling routes on a map
+OpenRailwayMap|openrailwaymap.org|F|Railway infrastructure around the world
+Wikivoyage|wikivoyage.org|F|Free worldwide travel guide
+Wheelmap|wheelmap.org|F|Find wheelchair-accessible places
+uMap|umap.openstreetmap.fr|O|Build custom maps on OpenStreetMap
+Overpass Turbo|overpass-turbo.eu|F|Query OpenStreetMap data in the browser
+Geofabrik Downloads|download.geofabrik.de|F|OpenStreetMap data extracts
+Couchers|couchers.org|F|Non-profit hospitality exchange
+Trustroots|trustroots.org|F|Hitchhiking and hospitality community
+Earth Nullschool|earth.nullschool.net|F|Live global wind and weather map
+# Learning
+Tatoeba|tatoeba.org|F|Example sentences in many languages
+Forvo|forvo.com|F|Pronunciations by native speakers
+LibreLingo|librelingo.app|O|Open, community-made language courses
+Wiktionary|wiktionary.org|F|Free multilingual dictionary
+Language Transfer|languagetransfer.org|F|Free audio language courses
+Mozilla Common Voice|commonvoice.mozilla.org|F|Open voice dataset anyone can add to
+OpenLearn|open.edu/openlearn|F|Free courses from The Open University
+Wikiversity|wikiversity.org|F|Learning resources and communities
+Wikibooks|wikibooks.org|F|Open-content textbooks
+Wikisource|wikisource.org|F|Free library of source texts
+Open Library|openlibrary.org|F|Borrow millions of books online
+LibriVox|librivox.org|F|Public-domain audiobooks read by volunteers
+HathiTrust|hathitrust.org|F|Digital library of public-domain works
+Perseus Digital Library|perseus.tufts.edu|F|Texts and tools for classics
+Stanford Encyclopedia of Philosophy|plato.stanford.edu|F|Peer-reviewed philosophy encyclopedia
+Mathigon|mathigon.org|F|Interactive maths courses
+3Blue1Brown|3blue1brown.com|F|Visual maths lessons
+Seeing Theory|seeing-theory.brown.edu|F|Visual introduction to statistics
+CK-12|ck12.org|F|Free STEM textbooks and exercises
+OpenIntro|openintro.org|F|Free statistics textbooks
+Eloquent JavaScript|eloquentjavascript.net|F|Free online book on JavaScript
+The Rust Book|doc.rust-lang.org/book|F|Official guide to Rust
+The Missing Semester|missing.csail.mit.edu|F|Shell, git and tools lectures from MIT
+Nand2Tetris|nand2tetris.org|F|Build a computer from logic gates
+Teach Yourself CS|teachyourselfcs.com|F|Roadmap to computer science fundamentals
+Crafting Interpreters|craftinginterpreters.com|F|Free book on building interpreters
+Beej’s Guides|beej.us/guide|F|Network and C programming guides
+Linux Journey|linuxjourney.com|F|Learn Linux step by step
+OverTheWire|overthewire.org|F|Security wargames for learners
+picoCTF|picoctf.org|F|Beginner-friendly security challenges
+CryptoHack|cryptohack.org|F|Learn cryptography by solving puzzles
+Advent of Code|adventofcode.com|F|Yearly programming puzzles
+Rosalind|rosalind.info|F|Learn bioinformatics by solving problems
+# Science & Data
+NASA Open Data|data.nasa.gov|F|Datasets from NASA missions
+Data.gov|data.gov|F|US government open data
+data.gov.in|data.gov.in|F|India’s open government data
+data.europa.eu|data.europa.eu|F|European open data portal
+World Bank Open Data|data.worldbank.org|F|Global development indicators
+Eurostat|ec.europa.eu/eurostat|F|Statistics for the European Union
+FRED|fred.stlouisfed.org|F|Economic data from the St. Louis Fed
+UN Data|data.un.org|F|Statistics from the United Nations
+Wikidata|wikidata.org|F|Free structured knowledge base
+Natural Earth|naturalearthdata.com|F|Public-domain map datasets
+Copernicus Data Space|dataspace.copernicus.eu|F|Free Sentinel satellite imagery
+USGS EarthExplorer|earthexplorer.usgs.gov|F|Satellite and aerial imagery archive
+NASA Worldview|worldview.earthdata.nasa.gov|F|Daily satellite imagery of Earth
+Zooniverse|zooniverse.org|F|Citizen science projects anyone can join
+iNaturalist|inaturalist.org|F|Identify and record wildlife
+eBird|ebird.org|F|Bird sightings that power science
+Folding@home|foldingathome.org|F|Donate computer time to health research
+BOINC|boinc.berkeley.edu|O|Volunteer computing for science
+Stellarium Web|stellarium-web.org|F|Planetarium in your browser
+Julia|julialang.org|O|Fast language for scientific computing
+R Project|r-project.org|O|Language and environment for statistics
+LaTeX|latex-project.org|O|Typesetting for scientific documents
+Zotero|zotero.org|O|Collect, organise and cite research
+JabRef|jabref.org|O|BibTeX reference manager
+Avogadro|avogadro.cc|O|Molecule editor and visualiser
+ImageJ|imagej.net|O|Scientific image analysis
+QGIS|qgis.org|O|Create and analyse maps and geodata
+GRASS GIS|grass.osgeo.org|O|Geospatial analysis and mapping
+Kepler.gl|kepler.gl|O|Visualise large geospatial datasets
+RAWGraphs|rawgraphs.io|O|Charts from spreadsheets, no code
+DOAJ|doaj.org|F|Directory of open-access journals
+PubMed Central|pmc.ncbi.nlm.nih.gov|F|Free full-text biomedical papers
+CORE|core.ac.uk|F|Huge collection of open-access papers
+Europe PMC|europepmc.org|F|Life-science literature search
+Directory of Open Access Books|doabooks.org|F|Peer-reviewed open-access books
+# Design & 3D
+Darktable|darktable.org|O|RAW photo workflow and editing
+SVG-Edit|svgedit.netlify.app|O|Vector editor in the browser
+Method Draw|editor.method.ac|O|Simple SVG editor
+miniPaint|viliusle.github.io/miniPaint|O|Image editor in your browser
+Pinta|pinta-project.com|O|Simple drawing and image editing
+Paint.NET|getpaint.net|F|Easy image editing for Windows
+Drawpile|drawpile.net|O|Draw together in real time
+Sweet Home 3D|sweethome3d.com|O|Plan interiors in 2D and 3D
+SolveSpace|solvespace.com|O|Parametric 3D CAD
+Color Hunt|colorhunt.co|F|Curated colour palettes
+Realtime Colors|realtimecolors.com|F|Preview palettes on a live layout
+WebAIM Contrast Checker|webaim.org/resources/contrastchecker|F|Check colour contrast for accessibility
+Type Scale|typescale.com|F|Visual type scale calculator
+Fontjoy|fontjoy.com|F|Generate font pairings
+unDraw|undraw.co|F|Open-source illustrations
+Open Peeps|openpeeps.com|F|Hand-drawn people illustrations
+Humaaans|humaaans.com|F|Mix-and-match people illustrations
+# Stock, Fonts & Icons
+Simple Icons|simpleicons.org|O|Brand icons as SVG
+Feather|feathericons.com|O|Simple open-source icons
+Remix Icon|remixicon.com|O|Neutral open-source icon system
+Iconoir|iconoir.com|O|Open-source icon library
+Heroicons|heroicons.com|O|Hand-crafted SVG icons
+Phosphor Icons|phosphoricons.com|O|Flexible icon family
+Fontshare|fontshare.com|F|Quality fonts from Indian Type Foundry
+Font Squirrel|fontsquirrel.com|F|Hand-picked free fonts for commercial use
+Uncut|uncut.wtf|F|Free fonts from independent designers
+Burst|burst.shopify.com|F|Free stock photos
+StockSnap|stocksnap.io|F|CC0 stock photos
+Life of Pix|lifeofpix.com|F|Free high-resolution photos
+Gratisography|gratisography.com|F|Quirky free photos
+Pixnio|pixnio.com|F|Public-domain photos
+Public Domain Review|publicdomainreview.org|F|Curated public-domain curiosities
+NYPL Digital Collections|digitalcollections.nypl.org|F|Public-domain images and manuscripts
+Biodiversity Heritage Library|biodiversitylibrary.org|F|Open natural history literature
+Flickr Commons|flickr.com/commons|F|Photos shared by public archives
+Mixkit|mixkit.co|F|Free video clips, music and sound effects
+Art Institute of Chicago|artic.edu/open-access|F|Open-access artworks
+Cleveland Museum of Art|clevelandart.org/open-access|F|Open-access artworks
+# Music & Games
+MuseScore|musescore.org|O|Write and play sheet music
+LMMS|lmms.io|O|Make beats and full tracks
+Cardinal|cardinal.kx.studio|O|Virtual modular synthesiser
+VCV Rack|vcvrack.com|O|Virtual modular synthesiser
+Surge XT|surge-synthesizer.github.io|O|Powerful hybrid synthesiser
+Helm|tytel.org/helm|O|Polyphonic synthesiser
+Dexed|asb2m10.github.io/dexed|O|FM synthesiser in the DX7 style
+Sonic Pi|sonic-pi.net|O|Live-code music
+Radio Garden|radio.garden|F|Tune into radio stations worldwide
+Radio Browser|radio-browser.info|F|Community database of radio stations
+Mutopia Project|mutopiaproject.org|F|Free sheet music editions
+CPDL|cpdl.org|F|Choral Public Domain Library
+Godot|godotengine.org|O|Engine for 2D and 3D games
+Bevy|bevyengine.org|O|Data-driven game engine in Rust
+Defold|defold.com|F|Game engine with no royalties
+Phaser|phaser.io|O|HTML5 game framework
+TIC-80|tic80.com|O|Fantasy computer for tiny games
+Lutris|lutris.net|O|Open game launcher for Linux
+OpenRA|openra.net|O|Modern engine for classic strategy games
+OpenTTD|openttd.org|O|Transport simulation game
+Mindustry|mindustrygame.github.io|O|Factory-building and tower defence
+Luanti|luanti.org|O|Open-source voxel game engine
+Battle for Wesnoth|wesnoth.org|O|Turn-based fantasy strategy
+SuperTuxKart|supertuxkart.net|O|3D open-source kart racer
+0 A.D.|play0ad.com|O|Ancient warfare strategy
+Veloren|veloren.net|O|Multiplayer voxel RPG
+Freeciv|freeciv.org|O|Civilization-style strategy
+Xonotic|xonotic.org|O|Fast arena shooter
+Lichess|lichess.org|O|Chess with no ads or paywall
+Stockfish|stockfishchess.org|O|Strong open-source chess engine
+Archives of Nethys|2e.aonprd.com|F|Pathfinder rules reference
+# Video & Audio
+Kdenlive|kdenlive.org|O|Multi-track open-source video editor
+OpenShot|openshot.org|O|Easy-to-use video editor
+Pitivi|pitivi.org|O|Video editor for GNOME
+HandBrake|handbrake.fr|O|Convert video between formats
+VLC|videolan.org|O|Plays nearly any media file
+mpv|mpv.io|O|Minimalist media player
+Audacity|audacityteam.org|O|Record and edit audio
+OBS Studio|obsproject.com|O|Screen recording and live streaming
+LosslessCut|github.com/mifi/lossless-cut|O|Trim video without re-encoding
+Shutter Encoder|shutterencoder.com|F|Convert video and audio
+Subtitle Edit|nikse.dk/subtitleedit|O|Edit and sync subtitles
+Aegisub|aegisub.org|O|Advanced subtitle editor
+Strawberry|strawberrymusicplayer.org|O|Music player and library manager
+MusicBrainz Picard|picard.musicbrainz.org|O|Tag your music library
+MusicBrainz|musicbrainz.org|F|Open music encyclopedia
+# Writing & Notes
+QOwnNotes|qownnotes.org|O|Plain-text notes with sync
+Trilium|github.com/TriliumNext/Trilium|O|Hierarchical note-taking
+AppFlowy|appflowy.io|O|Workspace you own
+Anytype|anytype.io|O|Local-first knowledge workspace
+SiYuan|b3log.org/siyuan|O|Privacy-first note-taking
+Foam|foambubble.github.io/foam|O|Personal knowledge in VS Code
+LyX|lyx.org|O|Document processor built on LaTeX
+AbiWord|abiword.org|O|Lightweight word processor
+Ghostwriter|ghostwriter.kde.org|O|Distraction-free markdown editor
+MarkText|github.com/marktext/marktext|O|Realtime markdown editor
+# Money & Business
+InvoicePlane|invoiceplane.com|O|Invoicing you host yourself
+Ghostfolio|ghostfol.io|O|Track stocks, ETFs and crypto
+Portfolio Performance|portfolio-performance.info|O|Track investment performance
+Money Manager Ex|moneymanagerex.org|O|Personal finance manager
+KMyMoney|kmymoney.org|O|Personal finance for KDE
+Skrooge|skrooge.org|O|Personal finance manager
+ERPNext|erpnext.com|O|Open-source ERP
+SuiteCRM|suitecrm.com|O|Open-source CRM
+EspoCRM|espocrm.com|O|Open-source CRM
+Mautic|mautic.org|O|Marketing automation
+Listmonk|listmonk.app|O|Newsletter and mailing list manager
+LimeSurvey|limesurvey.org|O|Survey tool
+Matomo|matomo.org|O|Web analytics you own
+GoatCounter|goatcounter.com|O|Simple privacy-friendly analytics
+Umami|umami.is|O|Privacy-friendly website analytics
+Tryton|tryton.org|O|Business application platform
+# Everyday Tools
+ImageMagick|imagemagick.org|O|Convert and edit images from the command line
+ExifTool|exiftool.org|O|Read and write file metadata
+Stirling PDF|stirlingpdf.com|O|PDF tools you can run yourself
+PDFsam Basic|pdfsam.org|O|Split, merge and rotate PDFs
+Xournal++|xournalpp.github.io|O|Handwritten notes and PDF annotation
+SumatraPDF|sumatrapdfreader.org|O|Lightweight PDF reader for Windows
+Sioyek|sioyek.info|O|PDF viewer built for papers
+Tesseract|github.com/tesseract-ocr/tesseract|O|OCR engine for text in images
+OCRmyPDF|ocrmypdf.readthedocs.io|O|Make scanned PDFs searchable
+Bulk Rename Utility|bulkrenameutility.co.uk|F|Rename many files at once
+WizTree|diskanalyzer.com|F|Fast disk space analyser
+WinDirStat|windirstat.net|O|Disk usage statistics
+AutoHotkey|autohotkey.com|O|Automate Windows with scripts
+PowerToys|learn.microsoft.com/windows/powertoys|O|Utilities for Windows power users
+Espanso|espanso.org|O|Cross-platform text expander
+Etcher|etcher.balena.io|O|Flash images to USB drives
+Linux Mint|linuxmint.com|O|Friendly desktop Linux
+Debian|debian.org|O|The universal operating system
+Fedora|fedoraproject.org|O|Polished community Linux
+Xfce|xfce.org|O|Lightweight desktop environment
+KDE|kde.org|O|Customisable desktop and apps
+LineageOS|lineageos.org|O|Open-source Android distribution
+GrapheneOS|grapheneos.org|O|Privacy-hardened Android
+F-Droid|f-droid.org|O|App store for free software
+Termux|termux.dev|O|Linux terminal for Android
+NewPipe|newpipe.net|O|Lightweight YouTube client for Android
+Croc|github.com/schollz/croc|O|Send files between computers with a code
+Magic Wormhole|magic-wormhole.readthedocs.io|O|Send files with short codes
+OnionShare|onionshare.org|O|Share files over Tor
+Hat.sh|hat.sh|O|Encrypt files in your browser
+# Privacy & Security
+EFF Surveillance Self-Defense|ssd.eff.org|F|Guides to protect yourself online
+Security Planner|securityplanner.consumerreports.org|F|Personalised digital security advice
+Privacy Guides|privacyguides.org|F|Recommendations for private tools
+Exodus Privacy|exodus-privacy.eu.org|F|Find trackers inside Android apps
+Cover Your Tracks|coveryourtracks.eff.org|F|Test your browser’s tracking protection
+Am I Unique|amiunique.org|F|Check your browser fingerprint
+BrowserLeaks|browserleaks.com|F|See what your browser reveals
+Quad9|quad9.net|F|Privacy-focused DNS with threat blocking
+age|github.com/FiloSottile/age|O|Simple modern file encryption
+GnuPG|gnupg.org|O|Encrypt and sign data
+VeraCrypt|veracrypt.fr|O|Disk encryption
+Mozilla Privacy Not Included|foundation.mozilla.org/privacynotincluded|F|Privacy ratings for gadgets and apps
+Terms of Service; Didn’t Read|tosdr.org|F|Plain-language ratings of terms of service
+# Civic & Legal
+CourtListener|courtlistener.com|F|Free legal opinions and dockets
+Indian Kanoon|indiankanoon.org|F|Search Indian court judgments
+India Code|indiacode.nic.in|F|Central Acts of India
+Creative Commons|creativecommons.org|F|Understand and choose open licences
+Choose a License|choosealicense.com|F|Pick a software licence
+TLDRLegal|tldrlegal.com|F|Plain-English summaries of licences
+SPDX License List|spdx.org/licenses|F|Standard identifiers for open licences
+OpenSecrets|opensecrets.org|F|Follow money in US politics
+GovTrack|govtrack.us|F|Track US legislation
+TheyWorkForYou|theyworkforyou.com|F|Follow what UK MPs say and vote
+# Maker & Electronics
+KiCad|kicad.org|O|Electronic design automation suite
+PrusaSlicer|prusa3d.com/prusaslicer|O|3D print slicer
+UltiMaker Cura|ultimaker.com/software/ultimaker-cura|O|3D print slicer
+OrcaSlicer|github.com/SoftFever/OrcaSlicer|O|Feature-rich 3D print slicer
+Printables|printables.com|F|3D models ready to print
+Thingiverse|thingiverse.com|F|Huge library of 3D models
+Hackaday.io|hackaday.io|F|Hardware projects and community
+Arduino IDE|arduino.cc/en/software|O|Program Arduino boards
+PlatformIO|platformio.org|O|Embedded development ecosystem
+MicroPython|micropython.org|O|Python for microcontrollers
+CircuitPython|circuitpython.org|O|Beginner-friendly Python for hardware
+Thonny|thonny.org|O|Python IDE for beginners
+Falstad Circuit Simulator|falstad.com/circuit|F|Interactive circuit simulation in the browser
+LTspice|analog.com/ltspice|F|Free SPICE circuit simulator
+ngspice|ngspice.sourceforge.io|O|Open-source circuit simulator
+SimulIDE|simulide.com|O|Real-time electronic circuit simulator
+# Community & Repair
+iFixit|ifixit.com|F|Repair guides for almost everything
+Repair Cafe|repaircafe.org|F|Find free community repair events
+The Restart Project|therestartproject.org|F|Repair and e-waste community
+Freecycle|freecycle.org|F|Give and get things for free locally
+Buy Nothing Project|buynothingproject.org|F|Hyperlocal gift economy
+Olio|olioex.com|F|Share surplus food with neighbours
+# Accessibility & Health
+NVDA|nvaccess.org|O|Free screen reader for Windows
+Orca|orca.gnome.org|O|Screen reader for Linux
+OpenDyslexic|opendyslexic.org|F|Typeface for dyslexic readers
+Be My Eyes|bemyeyes.com|F|Volunteers describe things to blind users
+eSpeak NG|github.com/espeak-ng/espeak-ng|O|Compact speech synthesiser
+Piper|github.com/rhasspy/piper|O|Fast local text-to-speech
+Vosk|alphacephei.com/vosk|O|Offline speech recognition
+Medito|meditofoundation.org|F|Free meditation from a non-profit
+Stretchly|hovancik.net/stretchly|O|Break reminders for your desktop
+Workrave|workrave.org|O|Reminders to prevent strain injuries
+f.lux|justgetflux.com|F|Warm your screen at night
+OpenFDA|open.fda.gov|F|FDA drug and device data
+KitchenOwl|kitchenowl.org|O|Shared grocery lists and recipes
+Cooklang|cooklang.org|O|Markup language for recipes
+# Free APIs
+Open-Meteo|open-meteo.com|F|Weather API with no key
+REST Countries|restcountries.com|F|Country data API
+JSONPlaceholder|jsonplaceholder.typicode.com|F|Fake REST API for testing
+httpbin|httpbin.org|F|HTTP request and response service
+PokéAPI|pokeapi.co|F|Pokémon data API
+Frankfurter|frankfurter.dev|F|Exchange rates from European Central Bank data
+Nominatim|nominatim.org|O|Geocoding with OpenStreetMap data
+GeoNames|geonames.org|F|Geographical database and web services
+ipify|ipify.org|F|Simple public IP address API
+Random User|randomuser.me|F|Random user data generator
+Lorem Picsum|picsum.photos|F|Placeholder images
+Placehold.co|placehold.co|F|Placeholder image service
+DiceBear|dicebear.com|O|Avatar generator
+Open Trivia DB|opentdb.com|F|Free trivia questions
+NASA APIs|api.nasa.gov|F|Free NASA data APIs
+Open Notify|open-notify.org|F|ISS location API
+Hacker News API|github.com/HackerNews/API|F|Official Hacker News API
+Art Institute of Chicago API|api.artic.edu/docs|F|Museum collection API
+Public APIs|github.com/public-apis/public-apis|F|Directory of free APIs
+# Developer
+Hugo|gohugo.io|O|Fast static site generator
+Jekyll|jekyllrb.com|O|Static site generator behind GitHub Pages
+Eleventy|11ty.dev|O|Simple static site generator
+Zola|getzola.org|O|Single-binary static site generator
+Excalidraw|excalidraw.com|O|Hand-drawn style whiteboard
+Let’s Encrypt|letsencrypt.org|F|Free TLS certificates
+Neovim|neovim.io|O|Hyperextensible Vim-based editor
+Vim|vim.org|O|Ubiquitous modal text editor
+Emacs|gnu.org/software/emacs|O|Extensible editor and environment
+Helix|helix-editor.com|O|Modal editor with batteries included
+Kate|kate-editor.org|O|Feature-rich text editor
+Geany|geany.org|O|Lightweight IDE
+VSCodium|vscodium.com|O|VS Code without Microsoft telemetry
+Zed|zed.dev|O|Fast collaborative code editor
+Git|git-scm.com|O|Distributed version control
+Mercurial|mercurial-scm.org|O|Distributed version control
+Fossil|fossil-scm.org|O|VCS with built-in wiki and tickets
+Podman|podman.io|O|Daemonless container engine
+Nix|nixos.org|O|Reproducible builds and systems
+Homebrew|brew.sh|O|Package manager for macOS and Linux
+Scoop|scoop.sh|O|Command-line installer for Windows
+# Space & Astronomy
+ESA|esa.int|F|European Space Agency news and data
+ISRO|isro.gov.in|F|Indian Space Research Organisation
+Astronomy Picture of the Day|apod.nasa.gov|F|A new space image every day
+Encyclopedia Astronautica|astronautix.com|F|Spaceflight and rocketry encyclopedia
+Solar System Scope|solarsystemscope.com|F|Explore the solar system in 3D
+In-The-Sky|in-the-sky.org|F|Sky guides and astronomy news
+Light Pollution Map|lightpollutionmap.info|F|Find dark skies near you
+Clear Dark Sky|cleardarksky.com|F|Stargazing weather forecasts
+SunCalc|suncalc.org|F|Sun position and daylight for any place
+Aladin Lite|aladin.cds.unistra.fr|F|Browse astronomical images in the browser
+Siril|siril.org|O|Astronomical image processing
+WorldWide Telescope|worldwidetelescope.org|F|Explore the universe through telescope data
+ESA Hubble|esahubble.org|F|Hubble images and science
+ESA Webb|esawebb.org|F|James Webb Space Telescope images
+NASA Exoplanet Archive|exoplanetarchive.ipac.caltech.edu|F|Database of confirmed exoplanets
+NASA Eyes|eyes.nasa.gov|F|3D views of missions and the solar system
+Scale of the Universe|scaleofuniverse.com|F|Zoom from quarks to the cosmos
+Where the ISS at|wheretheiss.at|F|Live International Space Station location
+KeepTrack|keeptrack.space|F|Satellite orbits on a 3D globe
+Next Spaceflight|nextspaceflight.com|F|Rocket launch schedule and tracker
+OpenRocket|openrocket.info|O|Model rocket simulator
+Nakka Rocketry|nakka-rocketry.net|F|Rocket motor technical archive
+FlightGear|flightgear.org|O|Open-source flight simulator
+# Engineering
+Horizon EDA|horizon-eda.org|O|PCB design with a clean workflow
+LibrePCB|librepcb.org|O|Easy-to-use PCB design
+The Engineering Toolbox|engineeringtoolbox.com|F|Engineering reference and calculators
+NPTEL|nptel.ac.in|F|Indian engineering and science courses
+HDLBits|hdlbits.01xz.net|F|Practise digital circuit design
+Electronics Tutorials|electronics-tutorials.ws|F|Guides to basic electronics
+Last Minute Engineers|lastminuteengineers.com|F|Electronics and Arduino tutorials
+How To Mechatronics|howtomechatronics.com|F|Mechatronics and electronics projects
+Hackster.io|hackster.io|F|Hardware projects and learning
+507 Movements|507movements.com|F|Mechanical movements animated
+Animated Engines|animatedengines.com|F|How engines work, animated
+BatteryUniversity|batteryuniversity.com|F|Learn how batteries work
+The Pinouts Book|pinouts.org|F|Pinout reference for electronics
+OpenDroneMap|opendronemap.org|O|Turn drone photos into maps and models
+OpenVSP|openvsp.org|O|Aircraft geometry modelling
+XFLR5|xflr5.tech|O|Airfoil and wing analysis
+Airfoil Tools|airfoiltools.com|F|Airfoil coordinates and data
+Outerzone|outerzone.co.uk|F|Vintage model aircraft plans
+AerospaceWeb|aerospaceweb.org|F|Aerospace reference and calculators
+Webots|cyberbotics.com|O|Open-source robot simulator
+# Science & Data
+LabPlot|labplot.org|O|Scientific data plotting and analysis
+Fiji|fiji.sc|O|ImageJ distribution for scientific images
+The Feynman Lectures|feynmanlectures.caltech.edu|F|Physics lectures free online
+Bartosz Ciechanowski|ciechanow.ski|F|Deep interactive explainers
+Isaac Physics|isaacscience.org|F|Physics problem-solving practice
+The Physics Classroom|physicsclassroom.com|F|Physics lessons and tools
+HyperPhysics|hyperphysics.phy-astr.gsu.edu|F|Concept maps of physics
+Motion Mountain|motionmountain.net|F|Free physics textbook
+MyPhysicsLab|myphysicslab.com|F|Interactive physics simulations
+OpenFOAM|openfoam.org|O|Computational fluid dynamics toolbox
+MolView|molview.org|F|Molecule viewer and editor
+LAMMPS|lammps.org|O|Molecular dynamics simulator
+Manim|manim.community|O|Create explanatory maths animations
+OEIS|oeis.org|F|Encyclopedia of integer sequences
+ProofWiki|proofwiki.org|F|Mathematical proofs encyclopedia
+Open Logic Project|openlogicproject.org|F|Open logic textbooks
+Linear Algebra Done Right|linear.axler.net|F|Free linear algebra book
+CLP Calculus|personal.math.ubc.ca/~CLP|F|Free calculus textbooks
+Math Is Fun|mathsisfun.com|F|Maths explained simply
+MathJax|mathjax.org|O|Display maths beautifully on the web
+Fourier Transform Guide|jezzamon.com/fourier|F|Interactive intro to Fourier transforms
+BetterExplained|betterexplained.com|F|Intuitive maths explanations
+Ptable|ptable.com|F|Interactive periodic table
+WebElements|webelements.com|F|The periodic table online
+PubChem|pubchem.ncbi.nlm.nih.gov|F|Chemical database from the NIH
+NIST Chemistry WebBook|webbook.nist.gov/chemistry|F|Chemical and physical data
+chemguide|chemguide.co.uk|F|Chemistry guides for students
+ChemTube3D|chemtube3d.com|F|Interactive 3D chemistry animations
+Wikispecies|species.wikimedia.org|F|Directory of species
+Catalogue of Life|catalogueoflife.org|F|Index of known species
+OneZoom|onezoom.org|F|Explore the tree of life
+HHMI BioInteractive|biointeractive.org|F|Free biology teaching resources
+UniProt|uniprot.org|F|Protein sequence and function database
+Movebank|movebank.org|F|Animal tracking data
+BirdNET|birdnet.cornell.edu|F|Identify birds by sound
+AntWeb|antweb.org|F|Ant species database
+BugGuide|bugguide.net|F|Insect identification community
+World Flora Online|worldfloraonline.org|F|Online flora of all plants
+Nextstrain|nextstrain.org|O|Track pathogen evolution in real time
+Climate Data|climate-data.org|F|Climate and weather averages worldwide
+En-ROADS|en-roads.climateinteractive.org|F|Climate policy simulator
+Global Volcanism Program|volcano.si.edu|F|Volcano database from the Smithsonian
+# Humanities
+Worldometer|worldometers.info|F|Live world statistics
+Data Commons|datacommons.org|F|Public statistics in one place
+Gapminder|gapminder.org|F|Fact-based world data and tools
+Dollar Street|gapminder.org/dollar-street|F|See how people live at every income
+The True Size Of|thetruesize.com|F|Compare real country sizes on a map
+UNESCO World Heritage|whc.unesco.org|F|Index of World Heritage sites
+Cultural Atlas|theculturalatlas.org|F|Guides to world cultures
+US Census Data|data.census.gov|F|Statistics on the US population
+OpenSanctions|opensanctions.org|F|Open data on sanctions and public figures
+Atlas of Economic Complexity|atlas.hks.harvard.edu|F|Global trade and growth data
+OEC|oec.world|F|Visualise international trade
+CORE Econ|core-econ.org|F|Open economics textbook
+Hunger Map|hungermap.wfp.org|F|Live global hunger data
+Early Modern Texts|earlymoderntexts.com|F|Philosophy texts in clear English
+1000-Word Philosophy|1000wordphilosophy.com|F|Philosophy in short essays
+Wireless Philosophy|wi-phi.com|F|Philosophy videos from universities
+The Internet Classics Archive|classics.mit.edu|F|Classical literature in translation
+Untools|untools.co|F|Thinking tools for better decisions
+Fallacy Files|fallacyfiles.org|F|Guide to logical fallacies
+Your Logical Fallacy Is|yourlogicalfallacyis.com|F|Quick reference to common fallacies
+YourBias.is|yourbias.is|F|Learn about cognitive biases
+WikEnigma|wikenigma.org.uk|F|Wiki of things science cannot yet explain
+# Art & Museums
+Google Arts & Culture|artsandculture.google.com|F|Museum collections and exhibitions online
+WikiArt|wikiart.org|F|Visual art encyclopedia
+National Gallery of Art|nga.gov|F|US national collection with open images
+V&A|vam.ac.uk|F|Art and design collections
+Louvre Collections|collections.louvre.fr|F|Browse the Louvre online
+MoMA Collection|moma.org/collection|F|Modern and contemporary art
+Web Gallery of Art|wga.hu|F|European painting and sculpture
+Artvee|artvee.com|F|Public-domain art and illustrations
+Artchive|artchive.com|F|Art history and artist collections
+National Portrait Gallery|npg.org.uk/collections|F|Portraits from the UK collection
+Royal Collection Trust|rct.uk/collection|F|British royal art collections
+Guggenheim Collection|guggenheim.org/collection-online|F|Modern and contemporary art
+The Frick Collection|frick.org/art|F|Fine art from the Frick
+Museo|museo.app|F|Search public-domain museum images
+Deutsche Digitale Bibliothek|deutsche-digitale-bibliothek.de|F|German cultural heritage online
+Smithsonian 3D|3d.si.edu|F|3D scans from the Smithsonian
+360Cities|360cities.net|F|Panoramas from around the world
+AirPano|airpano.com|F|Aerial 360 panoramas
+SmartHistory|smarthistory.org|F|Free art history lessons
+Drawabox|drawabox.com|F|Free course on drawing fundamentals
+Ctrl+Paint|ctrlpaint.com|F|Digital painting lessons
+Line of Action|line-of-action.com|F|Figure drawing practice
+The Bézier Game|bezier.method.ac|F|Learn the pen tool by playing
+Pixel Art Tutorials|saint11.art/blog/pixel-art-tutorials|F|Pixel art lessons by Pedro Medeiros
+SLYNYRD|slynyrd.com|F|Pixel art guides
+Dimensions|dimensions.com|F|Reference for real-world sizes
+Drawing Books|drawingbooks.org|F|Old drawing books to study
+Anatomy Archive|anatomyarchive.org|F|Anatomy for artists
+Paintable|paintable.cc|F|Digital art tutorials
+# History & Culture
+Histography|histography.io|F|Interactive timeline of history
+Shorpy|shorpy.com|F|High-resolution historical photos
+Historical Marker Database|hmdb.org|F|Find markers of historical places
+BlackPast|blackpast.org|F|Encyclopedia of African American history
+On This Day|onthisday.com|F|What happened on any date
+The Food Timeline|foodtimeline.org|F|History of food and recipes
+Pantheon|pantheon.world|F|Data on historical figures
+Ancient Graffiti|ancientgraffiti.org|F|Roman handwritten inscriptions
+Mission US|mission-us.org|F|American history learning games
+HyperWar|ibiblio.org/hyperwar|F|World War II documents online
+Imperial War Museums|iwm.org.uk|F|Collections on modern conflict
+Nuremberg Trials Project|nuremberg.law.harvard.edu|F|Trial documents and transcripts
+Nuclear Weapon Archive|nuclearweaponarchive.org|F|History of nuclear weapons
+Crypto Museum|cryptomuseum.com|F|History of cryptographic machines
+ETHW|ethw.org|F|Engineering and technology history wiki
+Old Computers|oldcomputers.net|F|Museum of vintage computers
+info.cern.ch|info.cern.ch|F|The first website on the internet
+Killed by Google|killedbygoogle.com|F|Archive of discontinued Google products
+Theoi|theoi.com|F|Greek mythology resource
+Encyclopedia Mythica|pantheon.org|F|Mythology, folklore and religion
+Yokai.com|yokai.com|F|Japanese folklore creatures
+# Hobbies & Skills
+Animated Knots|animatedknots.com|F|Learn to tie knots step by step
+Ian’s Shoelace Site|fieggen.com/shoelace|F|Every way to tie shoelaces
+Low-tech Magazine|solar.lowtechmagazine.com|F|Sustainable technology ideas
+ARRL|arrl.org|F|Amateur radio resources and learning
+Morse Code Trainer|morse.withgoogle.com/learn|F|Learn Morse code interactively
+Library of Juggling|libraryofjuggling.com|F|Juggling tricks database
+Survivor Library|survivorlibrary.com|F|Old books on practical skills
+Trail Sense|kylecorry.com/Trail-Sense|O|Wilderness navigation app for Android
+CD3WD Project|cd3wdproject.org|F|Sustainable development library
+PaperToys|papertoys.com|F|Printable paper toys
+Fold N Fly|foldnfly.com|F|Paper airplane guides
+J Perm|jperm.net|F|Cubing tutorials and algorithms
+csTimer|cstimer.net|F|Speedcubing timer
+SpeedCubeDB|speedcubedb.com|F|Algorithm database for cubers
+Ruwix|ruwix.com|F|Rubik’s Cube wiki and solvers
+World Cube Association|worldcubeassociation.org|F|Cubing competitions and records
+En Croissant|encroissant.org|O|Modern chess database and GUI
+Scid vs. PC|scidvspc.sourceforge.net|O|Chess database software
+Lucas Chess|lucaschess.pythonanywhere.com|F|Chess training software
+Listudy|listudy.org|F|Chess openings and tactics practice
+Maia Chess|maiachess.com|F|Human-like chess engine
+Syzygy Tables|syzygy-tables.info|F|Endgame tablebase explorer
+The Week in Chess|theweekinchess.com|F|Weekly chess news and games
+Online Go Server|online-go.com|F|Play Go online
+Sensei’s Library|senseis.xmp.net|F|The Go wiki
+Sabaki|sabaki.yichuanshen.de|O|Go board and SGF editor
+KataGo|katagotraining.org|O|Neural-network Go AI
+Josekipedia|josekipedia.com|F|Go corner openings dictionary
+The Homebrewery|naturalcrit.com|O|Make D&D style documents
+RPGBOT|rpgbot.net|F|Tabletop RPG guides and tools
+LeoCAD|leocad.org|O|Design virtual LEGO models
+Brickset|brickset.com|F|LEGO set database
+# Languages
+Omniglot|omniglot.com|F|Writing systems and languages
+Yomitan|yomitan.wiki|O|Pop-up dictionary for language learners
+Comprehensible Input Wiki|comprehensibleinputwiki.org|F|Learn languages by understanding input
+Lute|luteorg.github.io/lute-manual|O|Learn languages by reading
+FSI Language Courses|fsi-language-courses.org|F|US government language courses
+Talking Dictionaries|talkingdictionary.swarthmore.edu|F|Dictionaries of endangered languages
+WordReference|wordreference.com|F|Dictionaries and forums
+dict.cc|dict.cc|F|Dictionary for many European languages
+Glosbe|glosbe.com|F|Multilingual dictionary with examples
+OneLook|onelook.com|F|Search many dictionaries at once
+Digital Dialects|digitaldialects.com|F|Language learning games
+LanguageGuide|languageguide.org|F|Visual vocabulary builder
+50languages|50languages.com|F|Learn 50 languages for free
+Refold|refold.la|F|Language learning roadmap
+# Learning
+OpenCulture|openculture.com|F|Free courses, books and films
+The Free Learning List|freelearninglist.org|F|Directory of free learning resources
+Academo|academo.org|F|Interactive science and maths lessons
+Explorable Explanations|explorabl.es|F|Interactive learning by playing
+media.ccc.de|media.ccc.de|F|Talks from hacker conferences
+Gresham College|gresham.ac.uk|F|Free public lectures
+Class Central|classcentral.com|F|Search for free online courses
+OpenHPI|open.hpi.de|F|Free courses on computing
+Open Learning Initiative|oli.cmu.edu|F|Carnegie Mellon’s free courses
+VideoLectures.NET|videolectures.net|F|Lectures from scientists and scholars
+The Punctuation Guide|thepunctuationguide.com|F|Plain guide to punctuation
+Appropedia|appropedia.org|F|Wiki for sustainability
+Information Is Beautiful|informationisbeautiful.net|F|Data visualisations that explain
+The Pudding|pudding.cool|F|Visual essays on culture and data
+Stack Exchange|stackexchange.com|F|Q&A communities on every topic
+P2PU|p2pu.org|F|Join learning circles with free courses
+Red Blob Games|redblobgames.com|F|Interactive guides to game algorithms
+Musictheory.net|musictheory.net|F|Free music theory lessons
+Open Music Theory|viva.pressbooks.pub/openmusictheory|F|Open textbook on music theory
+Teoria|teoria.com|F|Music theory lessons and exercises
+Muted|muted.io|F|Interactive music theory tools
+Hooktheory Trends|hooktheory.com/trends|F|Explore common chord progressions
+Learning Music|learningmusic.ableton.com|F|Make music in the browser
+Learning Synths|learningsynths.ableton.com|F|Learn synthesis interactively
+JustinGuitar|justinguitar.com|F|Free guitar lessons
+StudyBass|studybass.com|F|Bass guitar lessons
+LilyPond|lilypond.org|O|Music engraving software
+Helio|helio.fm|O|Music sequencer for composers
+# Networking & DNS
+Blocky|0xerr0r.github.io/blocky|O|DNS proxy and ad blocker for your network
+Technitium DNS|technitium.com/dns|O|Self-hosted DNS server with a web UI
+dns.sb|dns.sb|F|Fast no-log public DNS resolver
+HaGeZi Blocklists|github.com/hagezi/dns-blocklists|F|Well-maintained DNS blocklists
+OISD|oisd.nl|F|Domain blocklist for ads and trackers
+FilterLists|filterlists.com|F|Directory of ad-block filter lists
+Rethink DNS|rethinkdns.com|O|Configurable DNS with many blocklists
+DNS Leak Test|dnsleaktest.com|F|Check whether your DNS is leaking
+Safing Portmaster|safing.io|O|Network monitor, DNS and firewall
+OPNsense|opnsense.org|O|Open-source firewall and router
+I2P|i2p.net|O|Encrypted private network layer
+Hyphanet|hyphanet.org|O|Decentralised censorship-resistant web
+simplewall|github.com/henrypp/simplewall|O|Lightweight Windows firewall
+WireGuard|wireguard.com|O|Fast modern VPN tunnel
+Headscale|github.com/juanfont/headscale|O|Self-hosted Tailscale control server
+Nebula|github.com/slackhq/nebula|O|Overlay mesh network
+Algo VPN|github.com/trailofbits/algo|O|Set up a personal VPN in the cloud
+Gluetun|github.com/qdm12/gluetun|O|Route containers through a VPN
+Snowflake|snowflake.torproject.org|O|Help people reach Tor from censored places
+Outline|getoutline.org|O|Run your own Shadowsocks server
+# Privacy & Security
+Whonix|whonix.org|O|Anonymity-focused operating system
+Kicksecure|kicksecure.com|O|Hardened Linux for privacy
+Mullvad Browser|mullvad.net/en/browser|O|Tor-style browser without the Tor network
+Mailvelope|mailvelope.com|O|PGP encryption for webmail
+PrivateBin|privatebin.net|O|Encrypted self-destructing pastes
+Yopass|yopass.se|O|Share secrets securely with one-time links
+One Time Secrets|ots.fyi|O|Share passwords that disappear after reading
+DataRequests|datarequests.org|O|Generate GDPR data requests
+YourDigitalRights|yourdigitalrights.org|F|Ask organisations to delete your data
+Data Broker Opt-Out List|github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List|F|How to remove yourself from data brokers
+The Hitchhiker’s Guide to Online Anonymity|anonymousplanet.net|F|Deep guide to staying anonymous online
+The New Oil|thenewoil.org|F|Beginner-friendly privacy guide
+No Trace|notrace.how|F|Guide to resisting surveillance
+Awesome Privacy|awesome-privacy.xyz|F|Curated privacy-respecting software
+Consumer Rights Wiki|consumerrights.wiki|F|Documents practices that harm consumers
+Digital Defense|digital-defense.io|F|Personal security checklist
+PrivSec|privsec.dev|F|Practical privacy and security guides
+EncryptedList|encryptedlist.xyz|F|Directory of encrypted services
+JustDeleteMe|justdeleteme.xyz|F|How to delete accounts on hundreds of sites
+2FA Directory|2fa.directory|F|Which sites support two-factor login
+Ente Auth|ente.com/auth|O|Open-source 2FA with encrypted backups
+Stratum|stratumauth.com|O|Open-source authenticator for Android
+FreeOTPPlus|github.com/helloworld1/FreeOTPPlus|O|Open-source authenticator
+2FAuth|docs.2fauth.app|O|Self-hosted 2FA manager
+Authme|authme.levminer.com|O|Desktop authenticator app
+Molly|github.com/mollyim/mollyim-android|O|Hardened Signal fork for Android
+Tox|tox.chat|O|Peer-to-peer encrypted messenger
+Linphone|linphone.org|O|Open-source calls and chat
+Berty|berty.tech|O|Offline-first peer-to-peer messenger
+Ricochet Refresh|ricochetrefresh.net|O|Anonymous chat over Tor
+Cwtch|cwtch.im|O|Metadata-resistant messaging
+Disroot|disroot.org|F|Privacy-friendly email, cloud and chat
+Canarytokens|canarytokens.org|F|Get alerted when someone opens a trap file
+Webbkoll|webbkoll.5july.net|F|Check what tracking a website does
+Blacklight|themarkup.org/blacklight|F|Scan a site for trackers
+CreepJS|abrahamjuliot.github.io/creepjs|O|Browser fingerprinting test
+webkay|webkay.robinlinus.com|F|See what your browser reveals
+Dangerzone|dangerzone.rocks|O|Turn untrusted PDFs into safe ones
+Sandboxie Plus|sandboxie-plus.com|O|Run apps in a sandbox on Windows
+Detect It Easy|github.com/horsicq/detect-it-easy|O|Identify file types and packers
+pyWhat|github.com/bee-san/pyWhat|O|Identify what any text or file is
+No More Ransom|nomoreransom.org|F|Free ransomware decryption tools
+ID Ransomware|id-ransomware.malwarehunterteam.com|F|Identify which ransomware hit you
+Hybrid Analysis|hybrid-analysis.com|F|Free malware analysis service
+Jotti|virusscan.jotti.org|F|Scan files with several antivirus engines
+Kaspersky OpenTIP|opentip.kaspersky.com|F|Check files and links for threats
+Surveillance Watch|surveillancewatch.io|F|Map of surveillance companies
+Atlas of Surveillance|atlasofsurveillance.org|F|Map of police surveillance technology
+DeFlock|deflock.org|F|Map of licence plate reader cameras
+PhishTank|phishtank.org|F|Community database of phishing sites
+OpenPhish|openphish.com|F|Phishing intelligence feed
+ZoneMinder|zoneminder.com|O|Open-source camera surveillance system
+Frigate|frigate.video|O|Local AI security camera recorder
+go2rtc|github.com/AlexxIT/go2rtc|O|Camera streaming bridge
+4get|4get.ca|O|Privacy-friendly metasearch
+YaCy|yacy.net|O|Decentralised peer-to-peer search engine
+Search Engine Party|searchengine.party|F|Compare privacy search engines
+Tahoe-LAFS|tahoe-lafs.org|O|Decentralised encrypted storage
+Picocrypt|github.com/Picocrypt-NG/Picocrypt-NG|O|Small, simple file encryption
+# Files & Storage
+dupeGuru|dupeguru.voltaicideas.net|O|Find duplicate files
+HFS|rejetto.com/hfs|O|Share files from your computer over HTTP
+Example File|examplefile.com|F|Sample files in many formats
+Dummyfiles|dummyfiles.dev|F|Dummy files for testing
+File-Examples|file-examples.com|F|Download example files for testing
+AB Download Manager|abdownloadmanager.com|O|Fast open-source download manager
+JDownloader|jdownloader.org|F|Download manager that handles many hosts
+Gopeed|gopeed.com|O|Modern cross-platform download manager
+aria2|aria2.github.io|O|Lightweight multi-protocol downloader
+AriaNg|ariang.mayswind.net|O|Web UI for aria2
+Varia|github.com/giantpinkrobots/varia|O|Simple download manager
+DownThemAll|downthemall.org|O|Download manager browser extension
+NanaZip|nanazip.org|O|Modern 7-Zip fork for Windows
+CompactGUI|github.com/IridiumIO/CompactGUI|O|Shrink installed programs with transparent compression
+ouch|github.com/ouch-org/ouch|O|Friendly compression command line tool
+UPX|upx.github.io|O|Compress executable files
+File Converter|file-converter.io|O|Convert files from the Windows right-click menu
+VERT|vert.sh|O|Convert files in your browser
+Convert to it!|p2r3.github.io/convert|O|Offline universal file converter
+Docling|docling-project.github.io/docling|O|Convert documents for AI and analysis
+ConvertX|github.com/C4illin/ConvertX|O|Self-hosted file converter
+Deark|entropymine.com/deark|O|Decode and convert obscure file formats
+Double Commander|doublecmd.sourceforge.io|O|Two-pane file manager
+muCommander|mucommander.com|O|Cross-platform dual-pane file manager
+Yazi|yazi-rs.github.io|O|Blazing fast terminal file manager
+superfile|superfile.dev|O|Modern terminal file manager
+Files|files.community|O|Modern file explorer for Windows
+Explorer++|explorerplusplus.com|O|Lightweight tabbed file explorer
+Far Manager|farmanager.com|O|Classic console file manager
+Vifm|vifm.info|O|Vim-style file manager
+eza|eza.rocks|O|Modern replacement for ls
+FileBrowser Quantum|filebrowserquantum.com|O|Web file manager you host
+copyparty|github.com/9001/copyparty|O|Portable file server with many features
+Recoll|recoll.org|O|Full-text desktop search
+DocFetcher|docfetcher.sourceforge.io|O|Search your documents instantly
+grepWin|github.com/stefankueng/grepWin|O|Powerful search and replace for Windows
+dnGrep|dngrep.github.io|O|Search files with regex on Windows
+fd|github.com/sharkdp/fd|O|Fast, friendly alternative to find
+FreeFileSync|freefilesync.org|O|Compare and sync folders
+rsync|rsync.samba.org|O|The classic file sync tool
+Unison|github.com/bcpierce00/unison|O|Two-way file synchronisation
+Rescuezilla|rescuezilla.com|O|Easy disk imaging and backup
+BackupPC|backuppc.github.io/backuppc|O|Back up many computers to one server
+UrBackup|urbackup.org|O|Client-server backup system
+duplicity|duplicity.gitlab.io|O|Encrypted bandwidth-efficient backups
+USBImager|bztsrc.gitlab.io/usbimager|O|Write and back up USB images
+TestDisk|cgsecurity.org/wiki/TestDisk|O|Recover lost partitions
+PhotoRec|cgsecurity.org/wiki/PhotoRec|O|Recover deleted files
+MultiPar|github.com/Yutaka-Sawada/MultiPar|O|Protect files against corruption
+FileInfo.com|fileinfo.com|F|Look up any file extension
+Phockup|github.com/ivandokov/phockup|O|Organise photos and videos by date
+MediaInfo|mediaarea.net/en/MediaInfo|O|Technical details of media files
+Metadata Remover|ianonymous3000.github.io/metadata-remover|O|Strip metadata from files
+mat2|github.com/jvoisin/mat2|O|Metadata anonymisation toolkit
+Magika|github.com/google/magika|O|Detect file types with AI
+TagSpaces|tagspaces.org|O|Tag and organise files offline
+nwipe|github.com/martijnvanbrummelen/nwipe|O|Securely erase disks
+ShredOS|shredos.com|O|Bootable disk eraser
+Eraser|eraser.heidi.ie|O|Securely delete data on Windows
+Advanced Renamer|advancedrenamer.com|F|Rename files in batches
+Ant Renamer|antp.be/software/renamer|F|Batch file renamer
+tinyMediaManager|tinymediamanager.org|O|Organise your movie and TV library
+MediaElch|kvibes.de/mediaelch|O|Media manager for Kodi
+TVRename|tvrename.com|O|Organise TV episode files
+Shoko|shokoanime.com|O|Anime library manager
+BentoPDF|bentopdf.com|O|Private PDF tools in your browser
+PDF24|pdf24.org|F|Free PDF tools online and offline
+PDF4QT|jakubmelka.github.io|O|Open-source PDF editor
+PDF Arranger|github.com/pdfarranger/pdfarranger|O|Merge, split and rearrange PDFs
+Xpdf|xpdfreader.com|F|Lightweight PDF viewer and tools
+pdfgrep|pdfgrep.org|O|Search text inside PDFs
+Signature PDF|pdf.24eme.fr|O|Sign PDFs in your browser
+OpenSign|github.com/OpenSignLabs/OpenSign|O|Open-source document signing
+Marker|github.com/VikParuchuri/marker|O|Convert PDFs to Markdown
+Percollate|github.com/danburzo/percollate|O|Turn web pages into clean PDFs
+wkhtmltopdf|wkhtmltopdf.org|O|Convert HTML to PDF
+MD2PDF|md2pdf.netlify.app|O|Markdown to PDF in the browser
+Graph Paper|incompetech.com/graphpaper|F|Printable graph paper generator
+Warpinator|github.com/linuxmint/warpinator|O|Send files across your local network
+LANDrop|landrop.app|F|Share files over your local network
+FilePizza|file.pizza|O|Peer-to-peer file transfer in the browser
+WebWormhole|webwormhole.com|O|Send files with a short phrase
+ToffeeShare|toffeeshare.com|F|Peer-to-peer file sharing
+JustBeamIt|justbeamit.com|F|Send files directly between browsers
+IPFS|ipfs.tech|O|Peer-to-peer file system
+qrcp|qrcp.sh|O|Transfer files to your phone with a QR code
+termscp|termscp.rs|O|Terminal file transfer client
+Sendme|iroh.computer/sendme|O|Send files peer to peer from the terminal
+WinSCP|winscp.net|O|SFTP and FTP client for Windows
+Cyberduck|cyberduck.io|O|Browse servers and cloud storage
+Spacedrive|spacedrive.com|O|Cross-platform file explorer
+Filestash|filestash.app|O|Web file manager for many backends
+XPipe|xpipe.io|O|Manage remote servers and files
+# Photo & Image Tools
+GIMP|gimp.org|O|Powerful image editor
+PhotoGIMP|github.com/Diolinux/PhotoGIMP|O|Photoshop-style layout for GIMP
+LazPaint|lazpaint.github.io|O|Lightweight raster and vector editor
+PhotoDemon|photodemon.org|O|Portable photo editor for Windows
+RapidRAW|getrapidraw.com|O|Fast modern RAW editor
+Hugin|hugin.sourceforge.io|O|Stitch panoramas
+Quarkdown|quarkdown.com|O|Markdown-based typesetting system
+BitMappery|igorski.nl/application/bitmappery|O|Browser-based image editor
+LunaPic|lunapic.com|F|Online photo editor with many effects
+MiNi Photo Editor|mini2-photo-editor.netlify.app|O|Simple photo editor that runs locally
+Rembg|github.com/danielgatis/rembg|O|Remove image backgrounds
+BG Bye|bgbye.io|O|Background remover in the browser
+OpenModelDB|openmodeldb.info|F|Database of AI upscaling models
+Upscayl|upscayl.org|O|Free AI image upscaler
+waifu2x|waifu2x.net|F|Upscale anime-style images
+chaiNNer|chainner.app|O|Node-based image processing
+Real-ESRGAN|github.com/xinntao/Real-ESRGAN|O|Image and video restoration
+GFPGAN|github.com/TencentARC/GFPGAN|O|Restore faces in old photos
+Gifski|gif.ski|O|High-quality GIF encoder
+EZGIF|ezgif.com|F|Online GIF maker and editor
+Gifsicle|lcdf.org/gifsicle|O|GIF command line tool
+ScreenToGif|nicke.tech/screentogif|O|Record your screen as a GIF
+LICEcap|cockos.com/licecap|O|Simple screen-to-GIF recorder
+Geometrize|geometrize.co.uk|O|Rebuild images from shapes
+Tiler|github.com/nuno-faria/tiler|O|Mosaics from many small images
+FotoSketcher|fotosketcher.com|F|Turn photos into artwork
+Ordered Dither Maker|seleb.github.io/ordered-dither-maker|O|Create dithered images
+Dither Me This|doodad.dev/dither-me-this|F|Dither images in the browser
+Image Glitcher|patorjk.com/image-glitcher|F|Glitch your images
+Palettum|palettum.com|O|Apply custom palettes to images and GIFs
+PBNify|pbnify.com|F|Make paint-by-number pictures
+ImgOps|imgops.com|F|Image tools meta search
+Squoosh|squoosh.app|O|Compress and convert images in the browser
+Caesium|saerasoft.com/caesium|O|Image compression with quality control
+PNGQuant|pngquant.org|O|Lossy PNG compression
+Oxipng|github.com/shssoichiro/oxipng|O|Lossless PNG optimiser
+Converseen|converseen.fasterland.net|O|Batch image converter and resizer
+BIRME|birme.net|F|Bulk image resizer and converter
+Pingo|css-ig.net/pingo|F|Fast image optimiser
+NormCap|dynobo.github.io/normcap|O|OCR for screen captures
+Text Grab|textgrab.net|O|Copy text from anywhere on screen
+gImageReader|github.com/manisandro/gImageReader|O|OCR front end for Tesseract
+Umi-OCR|github.com/hiroi-sora/Umi-OCR|O|Offline batch OCR
+ImageGlass|imageglass.org|O|Lightweight image viewer for Windows
+IrfanView|irfanview.com|F|Fast image viewer and converter
+qView|interversehq.com/qview|O|Practical minimal image viewer
+nomacs|nomacs.org|O|Image viewer with metadata support
+qimgv|github.com/easymodo/qimgv|O|Fast image viewer
+XnView MP|xnview.com/en/xnview|F|Image viewer and organiser
+oculante|github.com/woelper/oculante|O|Fast cross-platform image viewer
+PhotoQt|photoqt.org|O|Customisable image viewer
+NeeView|neelabo.github.io/NeeView|O|Image and manga viewer for Windows
+BeeRef|beeref.org|O|Reference image viewer
+PureRef|pureref.com|F|Collect reference images on one board
+tev|github.com/Tom94/tev|O|HDR image viewer
+Greenshot|getgreenshot.org|O|Screenshot tool with annotations
+KSnip|github.com/ksnip/ksnip|O|Screenshot tool with annotation
+Zipline|zipline.diced.sh|O|Self-hosted file and screenshot sharing
+FotoForensics|fotoforensics.com|F|Detect edited photos
+Forensically|29a.ch/photo-forensics|F|Photo forensics in the browser
+Sherloq|github.com/GuidoBartoli/sherloq|O|Digital image forensics toolset
+Aperisolve|aperisolve.fr|F|Steganography analysis
+OpenStego|openstego.com|O|Hide data in images
+Image Scrubber|everestpipkin.github.io/image-scrubber|O|Blur faces and strip metadata
+Pic2Map|pic2map.com|F|See where a photo was taken from its EXIF
+Cambridge in Colour|cambridgeincolour.com|F|Photography tutorials
+Camera-wiki.org|camera-wiki.org|F|Wiki of camera models
+Photons to Photos|photonstophotos.net|F|Camera sensor data
+DOF Simulator|dofsimulator.net|F|Depth of field simulator
+PhotoEphemeris|photoephemeris.com|F|Plan shots with sun and moon positions
+HDRMerge|jcelaya.github.io/hdrmerge|O|Merge RAW exposures into HDR
+fSpy|fspy.io|O|Match camera perspective to a photo
+Magic Lantern|magiclantern.fm|O|Free software add-on for Canon cameras
+CHDK|chdk.fandom.com/wiki/CHDK|O|Custom firmware for Canon PowerShot
+Lychee|lycheeorg.github.io|O|Self-hosted photo management
+LibrePhotos|github.com/LibrePhotos/librephotos|O|Self-hosted photo manager
+Piwigo|piwigo.org|O|Web photo gallery you host
+PiGallery 2|bpatrik.github.io/pigallery2|O|Directory-first photo gallery
+Photoview|github.com/photoview/photoview|O|Simple self-hosted photo gallery
+Damselfly|github.com/Webreaper/Damselfly|O|Fast server-based photo management
+Memories|memories.gallery|O|Photo management for Nextcloud
+HomeGallery|home-gallery.org|O|Self-hosted web gallery
+Rimgo|rimgo.codeberg.page|O|Private Imgur front end
+FOSS Photo Libraries|meichthys.github.io/foss_photo_libraries|F|Compare open-source photo libraries
+# Pixel Art & Drawing
+Krita|krita.org|O|Professional painting app
+Inkscape|inkscape.org|O|Vector graphics editor
+PixiEditor|pixieditor.net|O|Pixel art and vector editor
+Milton|miltonpaint.com|O|Infinite canvas painting
+Graphite|graphite.art|O|Vector and raster graphics editor
+Scissor|scissor.studio|O|Vector editor in the browser
+Mixbox Painter|scrtwpns.com/mixbox/painter|F|Realistic paint mixing in the browser
+Kleki|kleki.com|F|Simple painting in the browser
+tldraw|tldraw.com|O|Infinite canvas whiteboard
+Sketch Toy|sketchtoy.com|F|Doodle and share animated sketches
+Perspective Tools|perspectivetools.com|F|Interactive perspective grids
+Perfect Freehand|perfect-freehand-example.vercel.app|O|Pressure-sensitive freehand strokes
+MonsterMash|monstermash.zone|F|Sketch-based animation tool
+Animated Drawings|sketch.metademolab.com|F|Bring children’s drawings to life
+LibreSprite|libresprite.github.io|O|Animated sprite editor
+Piskel|piskelapp.com|O|Pixel art editor in the browser
+rx|rx.cloudhead.io|O|Minimal pixel art editor
+Pixelorama|pixelorama.org|O|Pixel art multitool built with Godot
+CSprite|csprite.github.io|O|Lightweight pixel art editor
+Lospec|lospec.com|F|Pixel art palettes and tools
+Pixel Joint|pixeljoint.com|F|Pixel art community
+Pixel It|giventofly.github.io/pixelit|O|Convert images to pixel art
+Pixel Art Scaler|lospec.com/pixel-art-scaler|F|Scale pixel art cleanly
+Awesome Pixel Art|github.com/Siilwyn/awesome-pixel-art|F|Resources for pixel artists
+Nasu|hundredrabbits.itch.io/nasu|F|Sprite and animation editor
+Pixel Dudes Maker|0x72.itch.io/pixeldudesmaker|F|Generate pixel characters
+Creature Mixer|kenney.itch.io/creature-mixer|F|Mix and match game creatures
+Avatar Mixer|kenney.itch.io/avatar-mixer|F|Build pixel avatars
+Picrew|picrew.me|F|Make avatars from artist-made parts
+Multiavatar|multiavatar.com|O|Generate unique avatars
+Avataaars|getavataaars.com|F|Sketch-style avatar generator
+RealFaviconGenerator|realfavicongenerator.net|F|Create favicons for every platform
+# 3D & CAD
+Blender|blender.org|O|Free 3D creation suite
+MeshLab|meshlab.net|O|Process and edit 3D meshes
+Dust3D|dust3d.org|O|Quick 3D modelling for characters
+Bforartists|bforartists.de|O|Blender with a friendlier interface
+MakeHuman|static.makehumancommunity.org|O|3D humanoid modelling
+SculptGL|stephaneginier.com/sculptgl|O|3D sculpting in the browser
+MagicaVoxel|ephtracy.github.io|F|Voxel art editor and renderer
+Goxel|goxel.xyz|O|Free voxel editor
+ArmorPaint|armorpaint.org|O|3D painting software
+AliceVision|alicevision.org|O|Photogrammetry framework
+Kiri:Moto|grid.space/kiri|O|Slicer and CAM in the browser
+Mayo|github.com/fougue/mayo|O|3D CAD viewer and converter
+BRL-CAD|brlcad.org|O|Solid modelling system
+Chili3D|chili3d.com|O|Browser-based CAD
+3D Viewer|3dviewer.net|O|View 3D models in the browser
+F3D|f3d.app|O|Fast and minimalist 3D viewer
+Poly Haven|polyhaven.com|F|Free CC0 models, textures and HDRIs
+Poly Pizza|poly.pizza|F|Low-poly 3D models
+Gridfinity|gridfinity.xyz|F|Modular 3D-printed storage system
+Teaching Tech|teachingtechyt.github.io|F|3D printer calibration guides
+Polymaker Wiki|wiki.polymaker.com|F|3D printing guides
+Awesome 3D Printing|github.com/ad-si/awesome-3d-printing|F|Curated 3D printing resources
+e-NABLE|enablingthefuture.org|F|Volunteers printing prosthetic hands
+# Stock, Fonts & Icons
+AmbientCG|ambientcg.com|F|CC0 textures and materials
+3D Textures|3dtextures.me|F|Free PBR textures
+Texture Labs|texturelabs.org|F|Photographic textures
+Transparent Textures|transparenttextures.com|F|Seamless subtle patterns
+cgbookcase|cgbookcase.com|F|CC0 PBR textures
+Subtle Patterns|toptal.com/designers/subtlepatterns|F|Subtle seamless patterns
+Trianglify|trianglify.io|F|Low-poly background generator
+Material Maker|rodzilla.itch.io/material-maker|O|Procedural texture creator
+TextureLab|njbrown.itch.io/texturelab|O|Procedural texture generator
+Repeater|repeater.space|F|Seamless pattern maker
+Patternico|patternico.com|F|Pattern generator
+more.graphics|more.graphics|F|Generate graphic backgrounds
+Noise & Gradient|noiseandgradient.com|F|Gradient and noise backgrounds
+PhotoGradient|photogradient.com|F|Gradient generator
+MeshGradient|meshgradient.in|F|Mesh gradient generator
+OKLCH|oklch.com|F|Pick colours in the OKLCH space
+Picular|picular.co|F|Search for colours by name
+Colorpicker|colorpicker.fr|F|Simple online colour picker
+Eva Colors|colors.eva.design|F|Colour palette generator
+Scale|hihayk.github.io/scale|F|Create colour scales
+Leonardo|leonardocolor.io|F|Accessible colour palettes
+Tints|tints.dev|F|Tailwind colour scale generator
+Good Palette|goodpalette.io|F|UI palette generator
+Huemint|huemint.com|F|Palette generator for brands
+ColorBox|colorbox.io|F|Build colour systems
+Accessible Palette|accessiblepalette.com|F|Contrast-safe palettes
+BrandColors|brandcolors.net|F|Brand colour codes
+Mycolor.space|mycolor.space|F|Gradient palettes from one colour
+archives.design|archives.design|F|Graphic design archive
+People’s Graphic Design Archive|peoplesgdarchive.org|F|Archive of everyday graphic design
+AIGA Design Archives|designarchives.aiga.org|F|Design history archive
+One Page Love|onepagelove.com|F|Single-page site inspiration
+Packaging of the World|packagingoftheworld.com|F|Package design archive
+The Boolean Game|boolean.method.ac|F|Learn boolean operations in vector editors
+Dirty Little Zine|dirtylittlezine.com|F|Printable zine creator
+PhyloPic|phylopic.org|F|Silhouettes of living things
+Old Book Illustrations|oldbookillustrations.com|F|Vintage illustrations
+Free Vintage Illustrations|freevintageillustrations.com|F|Public-domain illustrations
+DrawKit|drawkit.com|F|Free vector illustrations
+Storyset|storyset.com|F|Customisable illustrations
+ManyPixels|manypixels.co/gallery|F|Illustrations for projects
+Irasutoya|irasutoya.com|F|Japanese clip art
+CocoMaterial|cocomaterial.com|F|Free illustration and icon pack
+Kitbitz|kitbitz.art|F|Illustration kit
+Public Domain Vectors|publicdomainvectors.org|F|Vector images in the public domain
+PICRYL|picryl.com|F|Public-domain images
+PxHere|pxhere.com|F|CC0 photos
+Hippopx|hippopx.com|F|Free stock photos
+Foodiesfeed|foodiesfeed.com|F|Free food photography
+Free Nature Stock|freenaturestock.com|F|CC0 nature photos
+Barn Images|barnimages.com|F|Free stock photos
+twnsnd|nos.twnsnd.co|F|Public-domain vintage photos
+Awesome Stock Resources|github.com/neutraltone/awesome-stock-resources|F|Index of stock photo sites
+same.energy|same.energy|F|Visual search engine
+SauceNAO|saucenao.com|F|Reverse image search for art
+trace.moe|trace.moe|F|Find an anime scene from a screenshot
+# Food & Cooking
+Baking Calculators|bakingcalculators.com|F|Convert baking measurements
+Still Tasty|stilltasty.com|F|How long food stays good
+EatByDate|eatbydate.com|F|Shelf life guides for food
+Does It Go Bad|doesitgobad.com|F|Food storage tips
+Save The Food|savethefood.com|F|Reduce food waste at home
+FermenThings|wiki.fermenthings.be|F|Fermentation wiki
+SaltYourMeat|saltyourmeat.com|F|Dry brining calculator
+RecipeSage|recipesage.com|O|Recipe keeper and meal planner
+Just the Recipe|justtherecipe.com|F|Strip the stories from online recipes
+Plain Old Recipe|plainoldrecipe.com|F|Clean recipe pages
+SuperCook|supercook.com|F|Find recipes from what you have
+RecipeRadar|reciperadar.com|O|Recipe search by ingredient
+Public Domain Recipes|publicdomainrecipes.com|F|Recipes in the public domain
+Budget Bytes|budgetbytes.com|F|Low-cost recipes
+TasteAtlas|tasteatlas.com|F|Explore cuisines around the world
+The Sourdough Framework|github.com/hendricius/the-sourdough-framework|O|Open guide to baking bread
+Timer.Coffee|timer.coffee|O|Coffee brew timer and guides
+Difford’s Guide|diffordsguide.com|F|Cocktail recipes
+The Minimal Pour|theminimalpour.com|F|Pour-over coffee calculator
+Brew Great Coffee|brewgreat.coffee|F|Espresso and pour-over tips
+Gode Cookery|godecookery.com|F|Authentic medieval recipes
+LocalHarvest|localharvest.org|F|Find local farms and markets
+Beanconqueror|beanconqueror.com|O|Track your coffee brews
+# Gardening & Nature
+Pl@ntNet|identify.plantnet.org|F|Identify plants from photos
+WildFlowerSearch|wildflowersearch.org|F|Wildflower identifier
+Permapeople|permapeople.org|F|Garden plant database
+How Many Plants|howmanyplants.com|F|House plant information
+World of Succulents|worldofsucculents.com|F|Succulent database
+GrowVeg|growveg.com|F|Vegetable growing guides
+Growstuff|growstuff.org|O|Community crop and garden tracker
+Plant-it|github.com/MDeLuise/plant-it|O|Self-hosted plant care reminders
+Florae|github.com/aeri/Florae|O|Plant care reminders
+Falling Fruit|fallingfruit.org|F|Map of foraging and urban harvest
+Plantmaps|plantmaps.com|F|Hardiness zones and climate maps
+Eartheasy|eartheasy.com|F|Sustainable living guides
+Global Forest Watch|globalforestwatch.org|F|Interactive forest cover map
+OCEARCH Tracker|ocearch.org/tracker|F|Track tagged sharks
+Global Fishing Watch|globalfishingwatch.org|F|Fishing activity map
+Native Land|native-land.ca|F|Indigenous territories map
+Ecoregions|ecoregions.appspot.com|F|World biomes map
+EuroBirdPortal|eurobirdportal.org|F|European bird distribution map
+Aporee Maps|aporee.org/maps|F|World map of sounds
+Open Sustainable Technology|opensustain.tech|F|Index of sustainable tech projects
+# Weather & Earth
+Windy|windy.com|F|Detailed weather maps
+Ventusky|ventusky.com|F|Global weather visualisation
+Zoom Earth|zoom.earth|F|Live satellite and storm tracking
+Tropical Tidbits|tropicaltidbits.com|F|Hurricane forecast models
+Cyclocane|cyclocane.com|F|Cyclone and hurricane tracker
+Blitzortung|blitzortung.org|F|Live lightning map
+Lightning Maps|lightningmaps.org|F|Real-time lightning map
+ClearOutside|clearoutside.com|F|Weather for stargazing
+AQICN|aqicn.org/map/world|F|World air quality map
+Electricity Maps|app.electricitymaps.com|F|Live CO₂ emissions of electricity
+FloodMap|floodmap.net|F|Sea level and flood map
+Snow Forecast|snow-forecast.com|F|Snow and ski forecasts
+Tornado Archive|tornadoarchive.com|F|Tornado data explorer
+NASA FIRMS|firms.modaps.eosdis.nasa.gov/map|F|Active fire map
+VolcanoDiscovery|volcanodiscovery.com|F|Volcano and earthquake activity
+USGS Earthquake Map|earthquake.usgs.gov/earthquakes/map|F|Live earthquake map
+EMSC|emsc-csem.org|F|Real-time earthquake information
+Seismic Explorer|seismic-explorer.concord.org|F|Explore earthquakes and plate tectonics
+GPlates|gplates.org|O|Plate tectonics simulator
+Macrostrat|macrostrat.org|F|Geological map and data
+Mindat|mindat.org|F|Minerals and localities database
+CalTopo|caltopo.com|F|Topographic mapping and planning
+Topographic Map|en-gb.topographic-map.com|F|Topographic maps worldwide
+PeakFinder|peakfinder.com|F|Name mountains in any panorama
+River Runner|river-runner.samlearner.com|F|Follow a raindrop to the sea
+Heightmapper|tangrams.github.io/heightmapper|O|Elevation map generator
+Open Infrastructure Map|openinframap.org|F|Power, telecom and pipelines map
+Submarine Cable Map|submarinecablemap.com|F|Undersea internet cables
+WiGLE|wigle.net|F|Map of wireless networks
+CellMapper|cellmapper.net|F|Cell tower coverage maps
+OpenCelliD|opencellid.org|F|Open cell tower database
+# Maps & Travel
+Atlas Obscura|atlasobscura.com|F|Odd and wondrous places worldwide
+Wikitravel|wikitravel.org|F|Free travel guide
+Seat61|seat61.com|F|Train travel guide for the world
+Ikuyo|ikuyo.kenrick95.org|O|Trip planner
+RCDB|rcdb.com|F|Roller coaster database
+Bike Sharing World Map|bikesharingworldmap.com|F|Bike rental systems map
+EntryConditions|entryconditions.com|F|Passport and entry requirement database
+eSIMDB|esimdb.com|F|Compare travel eSIM prices
+ADS-B Exchange|globe.adsbexchange.com|F|Unfiltered live flight tracking
+airplanes.live|airplanes.live|F|Community flight tracker
+SkyVector|skyvector.com|F|Aeronautical charts and flight planning
+OpenAirportMap|openairportmap.org|F|Airport maps
+METAR-TAF|metar-taf.com|F|Airport weather reports
+SeatMaps|seatmaps.com|F|Airline seat maps and reviews
+MapChart|mapchart.net|F|Create custom colour maps
+d-maps|d-maps.com|F|Free blank maps
+gpx.studio|gpx.studio|O|Online GPX file editor
+GPS Visualizer|gpsvisualizer.com|F|Create maps from GPS data
+FacilMap|facilmap.org|O|Collaborative open maps
+OsmAnd|osmand.net|O|Offline maps and navigation
+CoMaps|comaps.app|O|Community-run offline maps
+StreetComplete|streetcomplete.app|O|Improve OpenStreetMap by answering quests
+Mapillary|mapillary.com|F|Crowdsourced street-level imagery
+Mapcarta|mapcarta.com|F|Open map of the world
+Instant Street View|instantstreetview.com|F|Street View, instantly
+city-roads|anvaka.github.io/city-roads|O|Render every road of a city
+Mini Tokyo 3D|minitokyo3d.com|O|Live 3D map of Tokyo transit
+Chronotrains|chronotrains.com|F|How far you can get by train
+# History & Culture
+David Rumsey Map Collection|davidrumsey.com|F|Huge historical map archive
+Running Reality|runningreality.org|F|Interactive historical maps
+World History Maps|worldhistory.org/mapselect|F|Maps of world history
+Chronas|chronas.org|F|Interactive history atlas
+OldMapsOnline|oldmapsonline.org|F|Search old maps worldwide
+The Castle Map|thecastlemap.com|F|World map of castles
+Euratlas|euratlas.com|F|Historical atlas of Europe
+ORBIS|orbis.stanford.edu|F|Travel in the Roman world
+Ancient Earth|dinosaurpictures.org/ancient-earth|F|Globe of ancient Earth
+Medieval Murder Maps|medievalmurdermap.co.uk|F|Medieval deaths mapped
+Historic Aerials|historicaerials.com|F|Historical US aerial imagery
+NLS Maps|maps.nls.uk|F|Historical maps of Scotland
+American Panorama|dsl.richmond.edu/panorama|F|Interactive US history maps
+Imperium|imperium.ahlfeldt.se|F|Digital atlas of the Roman Empire
+1940s.nyc|1940s.nyc|F|Explore 1940s New York
+London Remembers|londonremembers.com|F|London memorials and markers
+# Buying Guides
+Hall of Shame|hallofshame.design|F|Examples of deceptive design
+Deceptive Design|deceptive.design|F|Learn to spot dark patterns
+Good On You|directory.goodonyou.eco|F|Fashion brand sustainability ratings
+BuyItForLife|buyitforlife.com|F|Durable products guide
+OutdoorGearLab|outdoorgearlab.com|F|Outdoor gear reviews
+Carryology|carryology.com|F|Bag and carry reviews
+The Pen Addict|penaddict.com|F|Pen and stationery reviews
+BabyGearLab|babygearlab.com|F|Baby product reviews
+NanoReview|nanoreview.net|F|Phone and hardware comparisons
+TechPowerUp|techpowerup.com|F|Hardware reviews and GPU database
+GSMArena|gsmarena.com|F|Phone specs and reviews
+PhoneDB|phonedb.net|F|Phone specs database
+Kimovil|kimovil.com|F|Compare phones and prices
+Technical City|technical.city|F|Compare CPUs and GPUs
+Notebookcheck|notebookcheck.net|F|Laptop reviews and benchmarks
+CPU Benchmark|cpubenchmark.net|F|CPU performance database
+Open Benchmarking|openbenchmarking.org|F|Open hardware benchmark results
+PCPartPicker|pcpartpicker.com|F|Build and price a PC
+Disk Prices|diskprices.com|F|Cheapest price per terabyte
+EveryMac|everymac.com|F|Specs for every Mac
+DisplaySpecifications|displayspecifications.com|F|Display and TV specs
+TFTCentral|tftcentral.co.uk|F|Monitor reviews
+PhoneSized|phonesized.com|F|Compare phone sizes
+CarSized|carsized.com|F|Compare car sizes
+RunRepeat|runrepeat.com|F|Shoe reviews and tests
+INCIDecoder|incidecoder.com|F|Skincare ingredient decoder
+Fragrantica|fragrantica.com|F|Perfume database and reviews
+Audio Science Review|audiosciencereview.com|F|Measurement-based audio reviews
+# Vehicles
+CarCareKiosk|carcarekiosk.com|F|Car maintenance how-to videos
+CarComplaints|carcomplaints.com|F|Known problems for car models
+How a Car Works|howacarworks.com|F|Car mechanics explained
+IMCDb|imcdb.org|F|Internet Movie Cars Database
+LubeLogger|lubelogger.com|O|Self-hosted vehicle maintenance tracker
+EV-Map|ev-map.app|O|EV charging map
+Headunit Revived|github.com/andreknieriem/headunit-revived|O|Android Auto head unit for Android
+# Health & Home
+Plum Village App|plumvillage.app|F|Free meditation app
+Breathly|breathly.app|F|Guided breathing practice
+Find A Helpline|findahelpline.com|F|Find crisis helplines worldwide
+How We Feel|howwefeel.org|F|Mood tracking from Yale researchers
+Mindfulness Coach|mobile.va.gov/app/mindfulness-coach|F|Mindfulness app from the US VA
+The Fitness Wiki|thefitness.wiki|F|Evidence-based fitness wiki
+Simple Science Fitness|ss.fitness/calculators|F|Fitness calculators
+openScale|github.com/oliexdev/openscale|O|Open-source weight tracker
+Flexify|github.com/brandonp2412/Flexify|O|Workout tracker for Android
+FitoTrack|codeberg.org/jannis/FitoTrack|O|Fitness tracker for Android
+Waistline|github.com/davidhealey/waistline|O|Open-source calorie tracker
+Feeel|gitlab.com/enjoyingfoss/feeel|O|Home workout app
+ExRx.net|exrx.net|F|Exercise directory
+DAREBEE|darebee.com|F|Free workout plans
+MuscleWiki|musclewiki.com|F|Exercises with video
+Liftosaur|liftosaur.com|O|Weightlifting tracker
+LiftLog|github.com/LiamMorrow/LiftLog|O|Simple workout tracker
+GoldenCheetah|goldencheetah.org|O|Cycling performance analysis
+RunnerUp|github.com/jonasoreland/runnerup|O|Open-source run tracker
+Wikiloc|wikiloc.com|F|Trails and routes shared by users
+TrailRouter|trailrouter.com|F|Plan hiking routes
+Wanderer|github.com/Flomp/wanderer|O|Self-hosted trail database
+OpenClimbing|openclimbing.org|O|Editable climbing map
+Merck Manuals|merckmanuals.com|F|Trusted medical reference
+NHS|nhs.uk|F|UK health information
+NutritionFacts|nutritionfacts.org|F|Evidence-based nutrition videos
+The Nutrition Source|nutritionsource.hsph.harvard.edu|F|Harvard nutrition guides
+MyFoodData|myfooddata.com|F|Food nutrition info
+FoodStruct|foodstruct.com|F|Food encyclopedia and comparison
+OpenPrescribing|openprescribing.net|F|NHS prescription trends
+Scarleteen|scarleteen.com|F|Inclusive sex education
+Euki|eukiapp.org|O|Private reproductive health app
+openHAB|openhab.org|O|Smart home automation
+ESPHome|esphome.io|O|Control ESP devices from Home Assistant
+ioBroker|iobroker.net|O|Smart home integration platform
+Tasmota|tasmota.github.io|O|Local smart home firmware
+OpenIPC|openipc.org|O|Open firmware for IP cameras
+BlockLayer|blocklayer.com|F|Building and construction calculators
+FreeSewing|freesewing.eu|O|Open-source sewing patterns
+Antique Pattern Library|antiquepatternlibrary.org|F|Vintage knitting and crochet patterns
+RSN Stitch Bank|rsnstitchbank.org|F|Embroidery stitches and lessons
+Craft Yarn Council|craftyarncouncil.com|F|Knitting and crochet lessons
+BraceletBook|braceletbook.com|F|Bracelet patterns database
+PEmbroider|github.com/CreativeInquiry/PEmbroider|O|Generate embroidery patterns
+Choly Knight|cholyknight.com|F|Free sewing patterns
+Sports Reference|sports-reference.com|F|Sports statistics
+FotMob|fotmob.com|F|Football stats and scores
+raceweek.io|raceweek.io|F|Motorsport calendar
+# Career & Jobs
+80,000 Hours|80000hours.org|F|Career guidance for impact
+O*NET OnLine|onetonline.org|F|Occupation database from the US government
+My Next Move|mynextmove.org|F|Explore careers by interest
+Career Dreamer|grow.google/career-dreamer|F|Explore careers from your experience
+Reverse Interview|github.com/viraptor/reverse-interview|F|Questions to ask employers
+Awesome Remote Job|github.com/lukasz-madon/awesome-remote-job|F|Remote job resources
+Remote In Tech|remoteintech.company|F|Remote-friendly tech companies
+We Work Remotely|weworkremotely.com|F|Remote job board
+Remote OK|remoteok.com|F|Remote jobs board
+Working Nomads|workingnomads.com|F|Curated remote jobs
+Remotive|remotive.com|F|Remote jobs
+NoDesk|nodesk.co|F|Remote work resources and jobs
+4 Day Week|4dayweek.io|F|Jobs with four-day weeks
+FOSS Jobs|fossjobs.net|F|Jobs in free software
+Tech Interview Handbook|techinterviewhandbook.org|F|Free software interview guide
+Frontend Interview Handbook|frontendinterviewhandbook.com|F|Frontend interview prep
+Reactive Resume|rxresu.me|O|Open-source resume builder
+RenderCV|rendercv.com|O|Resume from YAML
+YAMLResume|yamlresume.dev|O|Generate resumes from YAML
+Resume Matcher|resumematcher.fyi|O|Tailor your resume to a job
+Layoffs.fyi|layoffs.fyi|F|Tech layoffs tracker
+Annual Reports|annualreports.com|F|Company annual reports
+Invoify|invoify.vercel.app|O|Free invoice generator
+Easy Invoice PDF|easyinvoicepdf.com|O|Create invoice PDFs
+Invoice Ninja|invoiceninja.com|O|Open-source invoicing
+Akaunting|akaunting.com|O|Free accounting software
+Leantime|leantime.io|O|Project management for non-experts
+Zulip|zulip.com|O|Organised team chat
+Planka|planka.app|O|Kanban boards you host
+Twake|twake.app|O|Open-source collaboration suite
+Awesome Startup Tools|github.com/Ibexoft/awesome-startup-tools-list|F|Startup tool index
+Startups RIP|startups.rip|F|Why startups failed
+Failory Graveyard|failory.com/graveyard|F|Startup failure stories
+Pitch Deck Hunt|pitchdeckhunt.com|F|Real pitch decks
+Best Pitch Deck|bestpitchdeck.com|F|Successful pitch decks
+Awesome OSS Monetization|github.com/PayDevs/awesome-oss-monetization|F|Ways to fund open source
+# Money & Business
+Paisa|paisa.fyi|O|Personal finance manager
+HomeBank|gethomebank.org|O|Personal finance manager
+Ledger|ledger-cli.org|O|Plain-text accounting
+Buckwheat|buckwheat.app|O|Expense manager
+My Expenses|myexpenses.mobi|O|Expense tracker
+US Taxes|ustaxes.org|O|Free US tax filing
+Wealthfolio|wealthfolio.app|O|Private investment tracker
+Bogleheads|bogleheads.org|F|Long-term investing resources
+justETF|justetf.com|F|ETF research for Europe
+OpenBB|openbb.co|O|Open investment research platform
+Rotki|rotki.com|O|Privacy-first portfolio tracker
+BTCPay Server|btcpayserver.org|O|Self-hosted Bitcoin payments
+WalletScrutiny|walletscrutiny.com|F|Verify wallets are open and secure
+mempool.space|mempool.space|O|Bitcoin explorer
+Compound Interest Calculator|investor.gov/financial-tools-calculators/calculators/compound-interest-calculator|F|Investment growth calculator
+# News & Reading
+AllYouCanRead|allyoucanread.com|F|Worldwide news sites index
+Good News Network|goodnewsnetwork.org|F|Uplifting news
+Happy Daze|happydaze.io|F|Positive news
+Wikipedia Current Events|en.wikipedia.org/wiki/Portal:Current_events|F|Live current events
+Kagi News|news.kagi.com|F|Daily summarised news
+News Minimalist|newsminimalist.com|F|Only news that matters
+AllSides|allsides.com|F|Compare news across perspectives
+Media Bias/Fact Check|mediabiasfactcheck.com|F|Rate media bias and reliability
+Bellingcat|bellingcat.com|F|Open-source investigations
+Techmeme|techmeme.com|F|Tech news aggregator
+The Brutalist Report|brutalist.report|F|Plain-text news aggregator
+Hacker News|news.ycombinator.com|F|Tech and startup news
+Lobsters|lobste.rs|F|Computing-focused link aggregator
+hnrss|hnrss.github.io|O|Hacker News RSS feeds
+Phys.org|phys.org|F|Science news
+ScienceDaily|sciencedaily.com|F|Science news
+EurekAlert|eurekalert.org|F|Science press releases
+IFLScience|iflscience.com|F|Science news and fun facts
+Phoronix|phoronix.com|F|Linux hardware news
+LWN.net|lwn.net|F|Linux and open source news
+Liliputing|liliputing.com|F|Small devices and Linux news
+GamingOnLinux|gamingonlinux.com|F|Linux gaming news
+Anime News Network|animenewsnetwork.com|F|Anime and manga news
+Podnews|podnews.net|F|Podcasting news
+Read Something Wonderful|readsomethingwonderful.com|F|Curated great reads
+Aviation Safety Network|aviation-safety.net|F|Aviation accident database
+PlaneCrashInfo|planecrashinfo.com|F|Plane crash database
+The Aviation Herald|avherald.com|F|Aviation incident reports
+Global Conflict Tracker|cfr.org/global-conflict-tracker|F|Council on Foreign Relations tracker
+Institute for the Study of War|understandingwar.org|F|Conflict analysis
+CrisisWatch|crisisgroup.org/crisiswatch|F|Monthly conflict tracker
+ProPublica Nonprofit Explorer|projects.propublica.org/nonprofits|F|Search nonprofit filings
+Charity Navigator|charitynavigator.org|F|Charity ratings
+GiveWell|givewell.org|F|Evidence-based charity research
+FindHelp|findhelp.org|F|Find free social services in the US
+Free Rice|freerice.com|F|Answer trivia to donate rice
+Trash Nothing|trashnothing.com|F|Give and get free stuff locally
+Freegle|ilovefreegle.org|F|UK free stuff exchange
+# Discovery
+Awesome Lists Index|awesome.ecosyste.ms|F|Search every awesome list
+Lists of Lists|jnv.github.io/lists|F|Index of lists
+Track Awesome List|trackawesomelist.com|F|Daily awesome list updates
+Awesome Opensource Apps|github.com/unicodeveloper/awesome-opensource-apps|F|Open-source apps index
+LibHunt|libhunt.com|F|Discover open source projects
+Best of JS|bestofjs.org|F|Trending JavaScript projects
+Delightful Libre Hosters|codeberg.org/jonatasbaldin/delightful-libre-hosters|F|Open service hosts
+NoSignups|nosignups.net|F|Web apps that need no sign-up
+AppAgg|appagg.com|F|Find apps across platforms
+ibiblio|ibiblio.org|F|Long-running public library of the internet
+The Useless Web|theuselessweb.com|F|Random pointless websites
+Kagi Small Web|kagi.com/smallweb|F|Discover the independent web
+ooh.directory|ooh.directory|F|Directory of blogs
+IndieBlog|indieblog.page|F|Random posts from indie blogs
+theindex.fyi|theindex.fyi|F|Find indie sites
+Single Serving Sites|singleservingsites.cool|F|Single-purpose websites
+OpenWeird|openweird.com|F|Weird corners of the web
+HyperText TV|hypertext.tv|O|Channel-surf the web
+Websites From Hell|websitesfromhell.net|F|Sites with questionable design
+Old School Sites Catalogue|github.com/rarelygoeshere/OldSchoolSitesCatalogue|F|Catalogue of retro sites
+404 Page Found|404pagefound.com|F|Creative 404 pages
+href.cool|href.cool|F|Collection of cool sites
+Clone Wars|gourav.io/clone-wars|F|Open-source clone index
+One Million Screenshots|onemillionscreenshots.com|F|A map of a million websites
+Archive-It|archive-it.org|F|Web archive collections
+UK Government Web Archive|nationalarchives.gov.uk/webarchive|F|Archived UK government sites`
+.split("\n").forEach(function(l){if(l[0]==="#"){cc=l.slice(2);return}var p=l.split("|");D.push({n:p[0],u:"https://"+p[1],c:cc,t:p[2],d:p[3]})});
+var TL={F:"Free forever",O:"Open source"};
+var st={cat:"All",type:"",q:"",n:60};
+var $=function(i){return document.getElementById(i)};
+var cats=["All"].concat(D.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+function ch(c){return(cats.indexOf(c)*47+12)%360}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+var PG=60,saved={};
+try{JSON.parse(localStorage.getItem("zi-saved")||"[]").forEach(function(u){saved[u]=1})}catch(e){}
+function persist(){try{localStorage.setItem("zi-saved",JSON.stringify(Object.keys(saved)))}catch(e){}}
+function slug(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function host(u){return u.replace("https://","").split("/")[0].replace(/^www\./,"")}
+function catFromHash(){var h=location.hash.slice(1);if(!h)return"All";for(var i=0;i<cats.length;i++)if(slug(cats[i])===h)return cats[i];return null}
+function setCat(c){st.cat=c;st.n=PG;window._seen=0;try{location.hash=c==="All"?"":slug(c)}catch(e){}render(1);var l=document.querySelector(".layout");if(l&&window.scrollY>l.offsetTop-20)window.scrollTo({top:l.offsetTop-20,behavior:"smooth"})}
+function card(x){var sv=saved[x.u];return '<a class="card" href="'+x.u+'" target="_blank" rel="noopener noreferrer"><div><h3>'+x.n+'</h3><p>'+x.d+'</p><span class="c">'+x.c+' · '+host(x.u)+'</span></div></a>'}
+function render(anim){
+  var q=st.q.toLowerCase().trim(),qs=q?q.split(/\s+/):[];
+  var r=D.filter(function(x){if(st.cat!=="All"&&x.c!==st.cat)return false;if(st.type==="S"?!saved[x.u]:(st.type&&x.t!==st.type))return false;if(!qs.length)return true;var h=(x.n+" "+x.d+" "+x.c+" "+TL[x.t]+" "+host(x.u)).toLowerCase();return qs.every(function(w){return h.indexOf(w)>-1})});
+  if(q)r.sort(function(a,b){return(b.n.toLowerCase().indexOf(q)>-1)-(a.n.toLowerCase().indexOf(q)>-1)});
+  $("ttl").textContent=st.type==="S"?"Saved":st.cat==="All"?"Everything":st.cat;
+    var v=r.slice(0,st.n);
+  $("grid").innerHTML=v.length?v.map(card).join(""):'<div class="empty">'+(st.type==="S"&&!q?"Nothing saved yet. Tap the heart on any card to keep it here.":"Nothing matches “"+st.q.replace(/[<>&]/g,"")+"”. Try a broader word like “video”, “notes” or “data”, or clear the filters.")+'</div>';
+  var m=$("more");m.hidden=r.length<=st.n;m.textContent="Show "+Math.min(PG,r.length-st.n)+" more ("+(r.length-st.n)+" left)";
+  if(anim){var g=$("grid");Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty("--i",Math.min(i,14))});g.classList.remove("w");void g.offsetWidth;g.classList.add("w")}
+  if(window.revealCards)revealCards();if(anim&&$("ttl").animate)$("ttl").animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
+  Array.prototype.forEach.call($("nav").children,function(b){b.setAttribute("aria-pressed",b.dataset.c===st.cat.replace(/&/g,"&amp;")||b.dataset.c===st.cat)});if(window.moveInd)moveInd();
+}
+$("nav").innerHTML=cats.map(function(c){var n=c==="All"?D.length:D.filter(function(x){return x.c===c}).length;var e=c.replace(/&/g,"&amp;");return '<button data-c="'+e+'"><span>'+e+'</span></button>'}).join("");
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b){setCat(cats[Array.prototype.indexOf.call($("nav").children,b)])}};
+var qt;$("q").oninput=function(e){clearTimeout(qt);var v=e.target.value;qt=setTimeout(function(){st.q=v;st.n=PG;window._seen=0;render()},90)};
+document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
+$("grid").addEventListener("pointermove",function(e){var c=e.target.closest(".card");if(!c||e.pointerType==="touch")return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,t=c.style;t.setProperty("--sx",(x*-5)+"deg");t.setProperty("--sy",(y*3)+"deg");t.setProperty("--tx",(x*10)+"px");t.setProperty("--ty",(y*8)+"px")});
+$("grid").addEventListener("pointerout",function(e){var c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){["--sx","--sy","--tx","--ty"].forEach(function(p){c.style.removeProperty(p)})}});
+$("more").onclick=function(){window._seen=document.querySelectorAll("#grid .card").length;st.n+=PG;render()};
+$("q").addEventListener("keydown",function(e){if(e.key==="Escape"&&st.q){e.target.value="";st.q="";st.n=PG;render()}});
+var tp=$("top");window.addEventListener("scroll",function(){tp.classList.toggle("show",window.scrollY>700)},{passive:true});
+tp.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+window.addEventListener("hashchange",function(){var c=catFromHash();if(c&&c!==st.cat){st.cat=c;st.n=PG;render(1)}});
+var c0=catFromHash();if(c0)st.cat=c0;
+(function(){
+var sc=$("streaks"),sx=sc.getContext("2d",{alpha:false}),W=0,H=0,T=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches,last=0;
+var B=[[22,44,190,.55,.2,.3,.18,.15,.11,.9,0],[30,104,238,.5,.8,.7,.2,.18,.13,.85,1.7],[40,170,255,.34,.6,.4,.25,.2,.17,.45,3.1],[205,228,255,.26,.35,.85,.3,.1,.09,.24,4.4],[78,64,225,.45,.9,.2,.15,.2,.12,.5,5.6],[16,60,160,.5,.45,.95,.3,.08,.1,.6,2.3]];
+function size(){W=Math.max(160,Math.round(innerWidth*.3));H=Math.max(110,Math.round(innerHeight*.3));sc.width=W;sc.height=H}
+function paint(){size()}
+function blob(x,y,r,c,a,comp){var g=sx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba("+c+","+a+")");g.addColorStop(.55,"rgba("+c+","+a*.4+")");g.addColorStop(1,"rgba("+c+",0)");sx.globalCompositeOperation=comp;sx.fillStyle=g;sx.fillRect(x-r,y-r,r*2,r*2)}
+function draw(ms){
+ var t=still?30:ms/1000,i,b;
+ sx.globalCompositeOperation="source-over";sx.fillStyle="#040a1a";sx.fillRect(0,0,W,H);
+ for(i=0;i<B.length;i++){b=B[i];var ph=b[10],a=b[9]*(.55+.45*Math.sin(t*.22+ph*1.3));
+  blob(W*(b[4]+b[6]*Math.sin(t*b[8]+ph)),H*(b[5]+b[7]*Math.cos(t*b[8]*1.3+ph)),W*b[3],b[0]+","+b[1]+","+b[2],a,"screen")}
+ blob(W*(.5+.3*Math.sin(t*.1+2)),H*(.35+.2*Math.cos(t*.13)),W*.38,"2,5,14",.75,"source-over");
+ blob(W*(.15+.12*Math.cos(t*.15)),H*(.8+.1*Math.sin(t*.12+1)),W*.3,"2,5,14",.6,"source-over");
+}
+function frame(ms){requestAnimationFrame(frame);if(document.hidden||ms-last<33)return;last=ms;draw(ms)}
+window.paintGrain=paint;size();requestAnimationFrame(frame)
+var nc=document.createElement("canvas");nc.width=nc.height=160;var nx=nc.getContext("2d"),im=nx.createImageData(160,160);
+for(var i=0;i<im.data.length;i+=4){var v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+nx.putImageData(im,0,0);$("noise").style.backgroundImage="url("+nc.toDataURL()+")";
+window.addEventListener("resize",function(){clearTimeout(T);T=setTimeout(paint,300)});
+var sp=$("spot"),px=innerWidth/2,py=innerHeight/3,sxp=px,syp=py,run=false,hero=document.querySelector(".hero");
+function tick(){sxp+=(px-sxp)*.08;syp+=(py-syp)*.08;sp.style.transform="translate3d("+sxp+"px,"+syp+"px,0)";if(Math.abs(px-sxp)+Math.abs(py-syp)>.5)requestAnimationFrame(tick);else run=false}
+window.addEventListener("pointermove",function(e){px=e.clientX;py=e.clientY;sp.style.opacity=1;if(!run){run=true;requestAnimationFrame(tick)}
+ hero.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));hero.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+document.addEventListener("pointermove",function(e){var el=e.target.closest&&e.target.closest(".chip");if(!el||e.pointerType==="touch")return;var r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.22)+"px "+((e.clientY-r.top-r.height/2)*.3)+"px"});
+document.addEventListener("pointerout",function(e){var el=e.target.closest&&e.target.closest(".chip");if(el&&!el.contains(e.relatedTarget))el.style.translate=""});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+window.revealCards=function(){var sn=window._seen||0;Array.prototype.forEach.call($("grid").children,function(c,i){if(i>=24&&i>=sn&&c.classList.contains("card")){c.classList.add("rv");io.observe(c)}});window._seen=0};
+})();
+window.moveInd=function(){var n=$("nav"),c=n.children,a=null,i;for(i=0;i<c.length;i++)if(c[i].getAttribute("aria-pressed")==="true"){a=c[i];break}if(!a)return;
+ n.style.setProperty("--ix",a.offsetLeft+"px");n.style.setProperty("--iy",a.offsetTop+"px");n.style.setProperty("--iw",a.offsetWidth+"px");n.style.setProperty("--ih",a.offsetHeight+"px");
+ if(n.scrollWidth>n.clientWidth+20)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});
+ else if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTo({top:a.offsetTop-n.clientHeight/2,behavior:"smooth"})};
+window.addEventListener("resize",function(){moveInd()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){moveInd()});
+var pg=$("prog"),tk=false;window.addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var h=document.documentElement.scrollHeight-innerHeight,y=window.scrollY;pg.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";$("streaks").style.transform="translate3d(0,"+(-Math.min(y*.04,60))+"px,0)"})},{passive:true});
+render(1);
+</script>
+</body>
+</html>
